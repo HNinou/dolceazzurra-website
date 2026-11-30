@@ -7,18 +7,18 @@ hero:
   sub: "Quatre suites, une piscine à débordement et toute la baie sous les yeux. À dix minutes de la plage."
 intro:
   kicker: "La maison"
-  title: "Posée dans la colline, pas sur elle"
+  title: "Ancrée dans la colline, pas posée dessus"
   text: "Villa Dolce & Azzurra se tient parmi de vieux oliviers sur la colline de Solva, à environ {altitude} m au-dessus de la mer. Pierre locale, chêne naturel et grandes baies vitrées, le tout de plain-pied. Achevée en {completed}."
 points:
   kicker: "La villa"
-  title: "La villa en trois points"
+  title: "L'essentiel en trois points"
   items:
     - photo: "60"
-      title: "Quatre suites égales"
+      title: "Quatre suites équivalentes"
       text: "Lits queen-size, extérieur privé et cinq salles de bains, le tout de plain-pied : familles et amis partagent le même confort."
     - photo: "64"
       title: "Vivre face à la vue"
-      text: "Cuisine ouverte et séjour derrière des baies vitrées toute hauteur, face à la baie. Wi-Fi Starlink et chauffage au sol pour les séjours d’hiver."
+      text: "Cuisine ouverte et séjour derrière des baies vitrées toute hauteur, face à la baie. Internet Starlink et chauffage au sol pour les séjours d'hiver."
     - photo: "16"
       title: "Dehors"
       text: "Piscine à débordement à l’eau salée avec couverture de sécurité invisible, patio couvert avec cuisine extérieure, pétanque et ping-pong sous les oliviers."
@@ -40,5 +40,5 @@ booking:
 alassio:
   kicker: "Alassio"
   title: "Dix minutes jusqu'à la plage et au Budello"
-  text: "Sous la villa s'étendent trois kilomètres de sable fin, les ruelles du Budello et le Muretto. L'île Gallinara est à une courte sortie en bateau, et les sentiers de colline partent de la villa. Un chemin descend à la plage en 20 minutes environ."
+  text: "Sous la villa s'étendent trois kilomètres de sable fin, les ruelles du Budello et le Muretto. L'île Gallinara n'est qu'à une courte traversée en bateau, et les chemins de colline partent de la villa. Un sentier descend jusqu'à la plage en 20 minutes environ."
 ---

@@ -14,7 +14,7 @@ The data controller is the company named in the [legal notice](../legal/).
 
 This website sets no cookies and uses no analytics, advertising or tracking tools. Fonts and images are served from our own site.
 
-Like any web server, our host (GitHub Pages) records technical data such as your IP address when you open a page, to deliver the site and keep it secure.
+Like any web host, GitHub Pages records technical data such as your IP address when you open a page, so that it can deliver the site and keep it secure.
 
 ## Booking
 

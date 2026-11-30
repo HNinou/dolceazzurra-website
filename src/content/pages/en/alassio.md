@@ -19,10 +19,10 @@ sections:
     text: "The island off the coast is a protected marine reserve. Boats leave from the harbour for trips around it, and the clear water is good for snorkelling."
   - id: walks
     title: "Walks from the villa"
-    text: "You do not need the car to walk. Trails through the hills start at the villa, and a footpath leads down to the beach in about 20 minutes."
+    text: "Trails through the hills of Solva, Cavia and Monte Castellaro start at the villa, and a footpath leads down through Solva to the beach in about 20 minutes. No car needed."
   - id: cycling
     title: "The cycle path"
-    text: "A coastal cycle path runs from Alassio towards Andora. We can arrange e-bikes delivered to the villa."
+    text: "A coastal cycle path runs from Alassio towards Andora. We can have e-bikes delivered to the villa."
   - id: daytrips
     title: "Day trips"
     text: "Laigueglia and Cervo are two of the prettiest villages on this coast. Albenga has a medieval centre of brick towers. Sanremo and Monaco are an easy day out along the coast."

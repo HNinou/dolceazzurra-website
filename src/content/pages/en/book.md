@@ -1,6 +1,6 @@
 ---
 title: "Book · Villa Dolce & Azzurra, Alassio"
-description: "Check availability and book Villa Dolce & Azzurra directly: from €{priceLow} a night for up to {guests} guests in four suites, plus final cleaning."
+description: "Check availability and book Villa Dolce & Azzurra directly: from €{priceLow} a night for up to {guests} guests in four suites, plus a final cleaning fee."
 reviewed: false
 kicker: "Book"
 heading: "Check dates and book"
@@ -32,9 +32,9 @@ faq:
   - q: "How do I get there?"
     a: "The nearest airports are Genoa and Nice. From Genoa it is about {genoaTime} by car, from Nice about {niceTime}. We can arrange a private transfer."
   - q: "Do I need a car?"
-    a: "Yes, we recommend one. The villa is on the hillside, about 10 minutes by car from the beach and the town. There is private parking for 2 cars and an EV charging point."
+    a: "We recommend one. The villa is on the hillside, about 10 minutes by car from the beach and the town, or about 20 minutes on foot down the footpath. There is private parking for two cars and an EV charging point."
   - q: "Is the pool safe for children?"
-    a: "The infinity pool has a retractable safety cover hidden in the deck. Close it whenever the pool is not in use."
+    a: "The infinity pool has a retractable safety cover hidden in the deck. Please close it whenever the pool is not in use."
   - q: "Are there stairs inside?"
     a: "No. The whole villa is on one level, which makes it easy for grandparents and small children."
   - q: "How fast is the internet?"
@@ -42,9 +42,9 @@ faq:
   - q: "Is there air conditioning?"
     a: "Yes, reversible air conditioning throughout, plus underfloor heating."
   - q: "Can we stay in winter?"
-    a: "Yes. The house is heated and keeps a mild temperature, and the Riviera is quiet and sunny out of season. Ask us about longer stays."
+    a: "Yes. Underfloor heating and the house's thick walls keep it comfortable, and the Riviera is quiet and sunny out of season. Ask us about longer stays."
   - q: "How do we get to the beach?"
-    a: "It is about 10 minutes by car to the beach and the Budello, or about 20 minutes on foot by a footpath that leads down through Solva."
+    a: "It is about 10 minutes by car to the beach and the Budello, or about 20 minutes on foot down a footpath through Solva."
   - q: "Where are the nearest shops?"
-    a: "Supermarkets, bakeries and the market are in Alassio, below the villa."
+    a: "Supermarkets, bakeries and the market are in Alassio, about 10 minutes below the villa by car."
 ---

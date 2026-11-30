@@ -1,6 +1,6 @@
 ---
 title: "Galerie · Villa Dolce & Azzurra, Alassio"
-description: "Photos de Villa Dolce & Azzurra à Alassio : l'architecture, la piscine à débordement, le patio et sa cuisine extérieure, les pièces de vie et les suites."
+description: "Photos de Villa Dolce & Azzurra à Alassio : l'architecture, la piscine à débordement, le patio et sa cuisine extérieure, les pièces de vie et les suites."
 reviewed: false
 kicker: "Galerie"
 heading: "La maison, pièce par pièce"

@@ -13,6 +13,6 @@ details:
   boat: "A day on the water with a skipper, with time for swimming and snorkelling."
   spa: "A therapist comes to you, so you never have to leave the villa."
   yoga: "An early session on the patio, with the bay in front of you."
-  bikes: "Bikes or scooters delivered to the door for the coast and the hills."
-  apero: "Ready for the evening: oil, cheese and charcuterie from local producers."
+  bikes: "E-bikes or scooters delivered to the door, for the coast and the hills."
+  apero: "Ready for the evening: olive oil, cheese and charcuterie from local producers."
 ---

@@ -5,14 +5,14 @@ reviewed: false
 hero:
   kicker: "The Villa"
   title: "A single storey of stone, oak and glass"
-  sub: "{villaSize} m² of living space, an {patio} m² covered patio and {garden} m² of olive groves, all facing the bay of Alassio."
+  sub: "{villaSize} m² of living space, an {patio} m² covered patio and a {garden} m² garden among the olive trees, all facing the bay of Alassio."
 architecture:
   kicker: "Architecture"
   title: "Part of the landscape"
   paragraphs:
     - "The brief was simple: respect the site first. The house follows the natural contours of the hillside among ancient olive trees, rather than levelling the land to sit on top of it."
     - "Everything is on one level. On one side, the living room, kitchen and dining area open behind floor-to-ceiling glass and continue onto the terrace. On the other, the suites sit in their own wing, quiet and private, each with the view."
-    - "At the centre, an open-air courtyard under a timber pergola links the two wings. It shades you from the summer sun and the prevailing wind, and you cross it many times a day, between inside and out."
+    - "At the centre, an open-air courtyard under a timber pergola links the two wings. It gives shade from the summer sun and shelter from the prevailing wind, and you cross it many times a day, between inside and out."
     - "The materials come from the place: local stone, warm-toned plaster and timber, close to the colours of the olive groves and the coast. Deep roof overhangs and covered terraces give shade through the seasons."
   credit: "Architecture by"
   creditNote: "The text above paraphrases the architects' own description of the project."
@@ -50,11 +50,11 @@ moments:
     - photo: "12"
       time: "Morning"
       title: "Coffee on the patio"
-      text: "Breakfast is laid on the long table under the pergola. Below, the bay is still flat and quiet."
+      text: "Breakfast at the long table under the pergola, while the bay below is still flat and quiet."
     - photo: "16"
       time: "Afternoon"
       title: "The pool and the horizon"
-      text: "The infinity pool runs out towards the sea. A safety cover hides in the deck when it is not in use."
+      text: "The salt-water infinity pool runs out towards the sea. Its safety cover stays hidden in the deck until you need it."
     - photo: "52"
       time: "Evening"
       title: "The pool at dusk"
@@ -64,9 +64,9 @@ who:
   title: "Made for eight"
   items:
     - title: "Families"
-      text: "Everything is on one level, the pool has a hidden safety cover and the beach is ten minutes away. The four suites are equal, so grandparents get the same comfort as everyone else."
+      text: "Everything is on one level, the pool has a hidden safety cover and the beach is ten minutes away by car. The four suites are equal, so grandparents get the same comfort as everyone else."
     - title: "Friends"
-      text: "Four equal double suites, an outdoor kitchen under the pergola, a bocce court and a table-tennis table. All four suites have the same queen bed and their own outdoor space."
+      text: "Four equal double suites, each with the same queen-size bed and its own outdoor space, plus an outdoor kitchen under the pergola, a bocce court and a table-tennis table."
     - title: "Winter and remote work"
       text: "Starlink internet at about 100 Mbit/s, underfloor heating and the mild Riviera winter. Ask us about longer stays."
 cta:

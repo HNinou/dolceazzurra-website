@@ -1,6 +1,6 @@
 ---
 title: "Alassio · Villa Dolce & Azzurra, Alassio"
-description: "Plages, Budello, île Gallinara et randonnées : que faire autour de la villa à Alassio, avec des temps de trajet indicatifs."
+description: "Plages, Budello, île Gallinara et randonnées : que faire autour de la villa à Alassio, avec des temps de trajet indicatifs."
 reviewed: false
 hero:
   kicker: "Alassio"
@@ -19,16 +19,16 @@ sections:
     text: "L'île au large est une réserve marine protégée. Des bateaux partent du port pour en faire le tour, et l'eau claire se prête au snorkeling."
   - id: walks
     title: "Randonnées depuis la villa"
-    text: "Pas besoin de voiture pour marcher. Des sentiers de colline partent de la villa, et un chemin descend jusqu'à la plage en 20 minutes environ."
+    text: "Pas besoin de prendre la voiture pour se promener : des chemins de colline partent de la villa, et un sentier descend jusqu'à la plage par Solva en 20 minutes environ."
   - id: cycling
     title: "La piste cyclable"
     text: "Une piste cyclable longe la côte d'Alassio vers Andora. Nous pouvons faire livrer des vélos électriques à la villa."
   - id: daytrips
     title: "Excursions"
-    text: "Laigueglia et Cervo comptent parmi les plus jolis villages de cette côte. Albenga a un centre médiéval aux tours de brique. Sanremo et Monaco font une belle journée le long de la côte."
+    text: "Laigueglia et Cervo comptent parmi les plus jolis villages de la côte. Albenga a gardé un centre médiéval hérissé de tours de brique. Plus loin, Sanremo et Monaco valent bien une journée d'excursion."
 restaurants:
-  title: "Manger dehors"
-  text: "Alassio offre de tout, du déjeuner sur la plage à la friture de poisson face à la mer et aux menus dégustation dans les collines. Nous tenons une courte liste d'adresses que nous aimons, mise à jour chaque saison : demandez-la en réservant, nous vous l'enverrons avec les informations d'arrivée."
+  title: "Où manger"
+  text: "On trouve de tout à Alassio, du déjeuner sur la plage à la friture de poisson face à la mer, jusqu'aux menus dégustation dans les collines. Nous tenons à jour, chaque saison, une courte liste de nos adresses préférées : demandez-la en réservant, nous vous l'enverrons avec les informations d'arrivée."
 distances:
   kicker: "Se déplacer"
   title: "Distances"

@@ -1,6 +1,6 @@
 ---
 title: "Confidentialité · Villa Dolce & Azzurra, Alassio"
-description: "Comment Villa Dolce & Azzurra traite vos données : aucun cookie ni outil d'analyse sur ce site ; les réservations sont traitées par Hostaway."
+description: "Comment Villa Dolce & Azzurra traite vos données : aucun cookie ni outil d'analyse sur ce site ; les réservations sont traitées par Hostaway."
 reviewed: false
 kicker: "Confidentialité"
 heading: "Politique de confidentialité"
@@ -18,7 +18,7 @@ Comme tout serveur web, notre hébergeur (GitHub Pages) enregistre des données 
 
 ## Réservation
 
-Le calendrier de disponibilités de la page Réserver est fourni par Hostaway, notre logiciel de réservation. Il ne se charge que lorsque vous faites défiler la page jusqu'à lui. Lorsque vous consultez des dates ou réservez, vos données sont traitées par Hostaway pour gérer la réservation. Voir la [politique de confidentialité de Hostaway](https://www.hostaway.com/privacy-policy/).
+Le calendrier de disponibilités, sur la page d'accueil et sur la page Réserver, est fourni par Hostaway, notre logiciel de réservation. Il ne se charge que lorsque vous faites défiler la page jusqu'à lui. Lorsque vous consultez des dates ou réservez, vos données sont traitées par Hostaway pour gérer la réservation. Voir la [politique de confidentialité de Hostaway](https://www.hostaway.com/privacy-policy/).
 
 ## E-mail et téléphone
 

@@ -144,3 +144,9 @@ Not done (needs the owner): photos of all four suites and more bathrooms; courty
 - [ ] The direct-booking gift (Ligurian apero box) before the "Book direct" line is added.
 - [ ] The Hostaway privacy-policy URL on the Privacy page.
 - [ ] The Legal and Privacy pages, checked by you or an advisor.
+
+## Copy review, FR and EN (2026-11-30)
+
+- Four AI reviewers (one per language) proposed text changes. The owner reviewed the French (37) and English (24) proposals one by one and accepted all of them; each was re-checked against the current text before being applied.
+- French: non-breaking spaces (U+00A0) before `: ; ? ! »` and after `«` across `src/content/pages/fr/*.md` and `src/i18n/fr.json` values (37 places).
+- Every file stays `reviewed: false`. Italian and German proposals are kept out of the repository until the owner reviews them.
