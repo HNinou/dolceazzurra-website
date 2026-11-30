@@ -150,3 +150,12 @@ Not done (needs the owner): photos of all four suites and more bathrooms; courty
 - Four AI reviewers (one per language) proposed text changes. The owner reviewed the French (37) and English (24) proposals one by one and accepted all of them; each was re-checked against the current text before being applied.
 - French: non-breaking spaces (U+00A0) before `: ; ? ! »` and after `«` across `src/content/pages/fr/*.md` and `src/i18n/fr.json` values (37 places).
 - Every file stays `reviewed: false`. Italian and German proposals are kept out of the repository until the owner reviews them.
+
+## Copy review, IT and DE; owner fact fixes (2026-11-30)
+
+- Italian (28) and German (35 of 36) review proposals applied at the owner's request, each re-checked against the current text. Left out: the German spa line "Massage und Kosmetik kommen zu Ihnen" (awkward); the current sentence stays.
+- Owner facts: there is no Monaco airport. The transfers line now reads "from Nice and Genoa airports" (villa.yaml + FR/IT/DE). Monaco stays as a day trip and in the distances table.
+- Owner facts: the covered patio links the two wings. The separate "open-air courtyard" space was removed from villa.yaml (and from the Villa page outdoor list), and the architecture paragraph and photo 11's alt text now say "patio" in all four languages.
+- Privacy page (EN/IT/DE): the booking calendar is on the home page and the Book page (FR was already fixed).
+- German breakfast line no longer implies a breakfast service ("Gefrühstückt wird am langen Tisch…").
+- The hosts' text keeps its "touche de luxe" (owner's choice). Every file stays `reviewed: false`.

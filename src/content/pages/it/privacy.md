@@ -12,13 +12,13 @@ Il titolare del trattamento è la società indicata nelle [note legali](../legal
 
 ## Questo sito
 
-Questo sito non usa cookie e nessuno strumento di analisi, pubblicità o tracciamento. Font e immagini sono serviti dal nostro sito.
+Questo sito non usa cookie né strumenti di analisi, pubblicità o tracciamento. Font e immagini sono serviti dal nostro sito.
 
 Come ogni server web, il nostro hosting (GitHub Pages) registra dati tecnici, come il vostro indirizzo IP, quando aprite una pagina, per fornire il sito e mantenerlo sicuro.
 
 ## Prenotazione
 
-Il calendario delle disponibilità nella pagina Prenota è fornito da Hostaway, il nostro software di prenotazione. Si carica solo quando scorrete fino a esso. Quando consultate le date o prenotate, i vostri dati sono trattati da Hostaway per gestire la prenotazione. Vedi l'[informativa privacy di Hostaway](https://www.hostaway.com/privacy-policy/).
+Il calendario delle disponibilità nella pagina iniziale e nella pagina Prenota è fornito da Hostaway, il nostro software di prenotazione. Si carica solo quando scorrete la pagina fino al calendario. Quando consultate le date o prenotate, i vostri dati sono trattati da Hostaway per gestire la prenotazione. Consultate l'[informativa privacy di Hostaway](https://www.hostaway.com/privacy-policy/).
 
 ## Email e telefono
 

@@ -12,7 +12,7 @@ architecture:
   paragraphs:
     - "The brief was simple: respect the site first. The house follows the natural contours of the hillside among ancient olive trees, rather than levelling the land to sit on top of it."
     - "Everything is on one level. On one side, the living room, kitchen and dining area open behind floor-to-ceiling glass and continue onto the terrace. On the other, the suites sit in their own wing, quiet and private, each with the view."
-    - "At the centre, an open-air courtyard under a timber pergola links the two wings. It gives shade from the summer sun and shelter from the prevailing wind, and you cross it many times a day, between inside and out."
+    - "At the centre, a covered patio under a timber pergola links the two wings. It gives shade from the summer sun and shelter from the prevailing wind, and you cross it many times a day, between inside and out."
     - "The materials come from the place: local stone, warm-toned plaster and timber, close to the colours of the olive groves and the coast. Deep roof overhangs and covered terraces give shade through the seasons."
   credit: "Architecture by"
   creditNote: "The text above paraphrases the architects' own description of the project."

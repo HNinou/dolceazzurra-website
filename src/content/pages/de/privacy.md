@@ -14,11 +14,11 @@ Verantwortlich für die Datenverarbeitung ist das im [Impressum](../legal/) gena
 
 Diese Website setzt keine Cookies und verwendet keine Analyse-, Werbe- oder Tracking-Werkzeuge. Schriften und Bilder werden von unserer eigenen Website geladen.
 
-Wie jeder Webserver erfasst unser Hoster (GitHub Pages) technische Daten wie Ihre IP-Adresse, wenn Sie eine Seite aufrufen, um die Website auszuliefern und abzusichern.
+Wie bei jeder Website erfasst unser Hoster (GitHub Pages) beim Aufruf einer Seite technische Daten wie Ihre IP-Adresse, um die Website auszuliefern und abzusichern.
 
 ## Buchung
 
-Der Verfügbarkeitskalender auf der Buchungsseite wird von Hostaway bereitgestellt, unserer Buchungssoftware. Er wird erst geladen, wenn Sie dorthin scrollen. Wenn Sie Termine prüfen oder buchen, verarbeitet Hostaway Ihre Daten, um die Reservierung abzuwickeln. Siehe die [Datenschutzerklärung von Hostaway](https://www.hostaway.com/privacy-policy/).
+Der Verfügbarkeitskalender auf der Startseite und der Buchungsseite wird von Hostaway, unserer Buchungssoftware, bereitgestellt. Er wird erst geladen, wenn Sie dorthin scrollen. Wenn Sie Termine prüfen oder buchen, verarbeitet Hostaway Ihre Daten, um die Reservierung abzuwickeln. Mehr dazu in der [Datenschutzerklärung von Hostaway](https://www.hostaway.com/privacy-policy/).
 
 ## E-Mail und Telefon
 

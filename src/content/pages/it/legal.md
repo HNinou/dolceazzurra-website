@@ -13,7 +13,7 @@ labels:
   hosting: "Hosting"
   hostingText: "Questo sito è ospitato su GitHub Pages (GitHub, Inc.)."
   booking: "Prenotazioni"
-  bookingText: "Le prenotazioni passano dal nostro sito di prenotazione, gestito con Hostaway. Le condizioni di prenotazione sono indicate lì prima del pagamento."
+  bookingText: "Le prenotazioni si effettuano sul nostro sito dedicato, gestito con Hostaway. Le condizioni sono indicate lì prima del pagamento."
   architecture: "Architettura"
   photos: "Fotografie"
   photosCredit: "Fotografia aerea: ©"

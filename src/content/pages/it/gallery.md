@@ -4,5 +4,5 @@ description: "Foto di Villa Dolce & Azzurra ad Alassio: l'architettura, la pisci
 reviewed: false
 kicker: "Galleria"
 heading: "La casa, stanza per stanza"
-intro: "Fotografie della villa, del giardino e della vista. Seleziona una foto per ingrandirla."
+intro: "Fotografie della villa, del giardino e della vista. Selezionate una foto per ingrandirla."
 ---

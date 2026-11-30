@@ -18,7 +18,7 @@ Like any web host, GitHub Pages records technical data such as your IP address w
 
 ## Booking
 
-The availability calendar on the Book page is provided by Hostaway, our booking software. It only loads when you scroll to it. When you check dates or book, your data is processed by Hostaway to handle the reservation. See the [Hostaway privacy policy](https://www.hostaway.com/privacy-policy/).
+The availability calendar on the home page and the Book page is provided by Hostaway, our booking software. It only loads when you scroll to it. When you check dates or book, your data is processed by Hostaway to handle the reservation. See the [Hostaway privacy policy](https://www.hostaway.com/privacy-policy/).
 
 ## Email and phone
 

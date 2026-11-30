@@ -8,11 +8,11 @@ intro: "Lavoriamo con persone del posto di cui ci fidiamo. Diteci cosa vi piacer
 note: "A pagamento, organizzati su richiesta."
 subjectPrefix: "Villa Dolce & Azzurra: richiesta per"
 details:
-  chef: "Uno chef cucina nella cucina esterna e serve la cena al tavolo del patio."
+  chef: "Uno chef prepara la cena nella cucina esterna e la serve al tavolo del patio."
   transfers: "Un van privato vi porta dall'aeroporto alla villa, e vi riaccompagna alla fine del soggiorno."
   boat: "Una giornata in mare con skipper, con il tempo per nuotare e fare snorkeling."
-  spa: "Un terapista viene da voi, senza bisogno di lasciare la villa."
+  spa: "Un massaggiatore o un'estetista viene da voi, senza bisogno di lasciare la villa."
   yoga: "Una sessione al mattino presto sul patio, con la baia davanti."
-  bikes: "Bici o scooter consegnati alla porta, per la costa e le colline."
+  bikes: "E-bike o scooter consegnati in villa, per esplorare la costa e le colline."
   apero: "Pronto per la sera: olio, formaggi e salumi di produttori locali."
 ---

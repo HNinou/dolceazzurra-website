@@ -1,10 +1,10 @@
 ---
 title: "Prenota · Villa Dolce & Azzurra, Alassio"
-description: "Verifica la disponibilità e prenota Villa Dolce & Azzurra direttamente: da {priceLow} € a notte fino a {guests} ospiti in quattro suite, più pulizia finale."
+description: "Verifica la disponibilità e prenota Villa Dolce & Azzurra direttamente: da {priceLow} € a notte per un massimo di {guests} ospiti in quattro suite, più pulizia finale."
 reviewed: false
 kicker: "Prenota"
 heading: "Verifica le date e prenota"
-price: "Da {priceLow} € a notte fino a {guests} ospiti (circa {perPerson} € a persona a notte), più {cleaningFee} € di pulizia finale per soggiorno."
+price: "Da {priceLow} € a notte per un massimo di {guests} ospiti (circa {perPerson} € a persona a notte), più {cleaningFee} € di pulizia finale per soggiorno."
 priceNote: "Le tariffe variano secondo la stagione. Il calendario mostra il prezzo esatto per le vostre date."
 reassure:
   - "Check-in dalle {checkIn}, check-out entro le {checkOut}"

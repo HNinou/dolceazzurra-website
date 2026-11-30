@@ -12,7 +12,7 @@ architecture:
   paragraphs:
     - "Le principe était simple : respecter d'abord le site. La maison suit les courbes naturelles de la colline, parmi des oliviers centenaires, au lieu d'aplanir le terrain pour s'y poser."
     - "Tout est de plain-pied. D'un côté, le séjour, la cuisine et la salle à manger s'ouvrent par des baies vitrées toute hauteur et se prolongent sur la terrasse. De l'autre, les suites occupent leur propre aile, calmes et à l'écart, chacune avec vue."
-    - "Au centre, une cour à ciel ouvert sous une pergola en bois relie les deux ailes. Elle protège du soleil d'été et du vent dominant, et on la traverse sans cesse, entre dedans et dehors."
+    - "Au centre, un patio couvert sous une pergola en bois relie les deux ailes. Il protège du soleil d'été et du vent dominant, et on le traverse sans cesse, entre dedans et dehors."
     - "Les matériaux viennent du lieu : pierre locale, enduit aux tons chauds et bois, proches des couleurs des oliveraies et de la côte. De larges débords de toit et des terrasses couvertes donnent de l'ombre en toute saison."
   credit: "Architecture :"
   creditNote: "Ce texte reformule la description du projet par les architectes."

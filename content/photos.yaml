@@ -34,7 +34,7 @@ photos:
   - { file: 10-jardin-dolce-azzurra.webp, w: 2560, h: 1708, rights: owner, role: gallery,
       group: outdoors, alt_en: "Garden of olive trees and Mediterranean shrubs sloping towards the sea" }
   - { file: 11-vue-baie-alassio-depuis-oliviers.webp, w: 2560, h: 1706, rights: owner, role: feature,
-      group: architecture, alt_en: "Aerial view of the villa's green roof, courtyard and pool among the olive trees" }
+      group: architecture, alt_en: "Aerial view of the villa's green roof, patio and pool among the olive trees" }
   - { file: 12-terrasse-vue-mer.webp, w: 2560, h: 1708, rights: owner, role: gallery,
       group: outdoors, alt_en: "Patio dining table laid for breakfast beside the outdoor kitchen" }
   - { file: 13-patio-dolce-azzurra.webp, w: 2560, h: 1708, rights: owner, role: gallery,

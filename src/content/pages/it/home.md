@@ -21,7 +21,7 @@ points:
       text: "Cucina aperta e soggiorno dietro vetrate a tutta altezza, di fronte alla baia. Wi-Fi Starlink e riscaldamento a pavimento per i soggiorni invernali."
     - photo: "16"
       title: "Fuori"
-      text: "Piscina a sfioro con acqua salata e copertura di sicurezza nascosta, patio coperto con cucina esterna, bocce e ping-pong sotto gli ulivi."
+      text: "Piscina a sfioro ad acqua salata con copertura di sicurezza nascosta, patio coperto con cucina esterna, bocce e ping-pong sotto gli ulivi."
 hosts:
   kicker: "I padroni di casa"
   title: "Sylvie e Michel"
@@ -32,13 +32,13 @@ strip:
   title: "Pietra, rovere, luce e spazio"
 booking:
   kicker: "Prenota"
-  title: "Scegli le tue date"
-  price: "Da {priceLow} € a notte fino a {guests} ospiti (circa {perPerson} € a persona a notte), più {cleaningFee} € di pulizia finale per soggiorno."
+  title: "Scegliete le vostre date"
+  price: "Da {priceLow} € a notte per un massimo di {guests} ospiti (circa {perPerson} € a persona a notte), più {cleaningFee} € di pulizia finale per soggiorno."
   included: "Biancheria, asciugamani, Wi-Fi, piscina e parcheggio inclusi."
   includedTitle: "Incluso in ogni soggiorno"
   more: "Tariffe, soggiorni e regole della casa"
 alassio:
   kicker: "Alassio"
-  title: "Dieci minuti dalla spiaggia e dal Budello"
-  text: "Sotto la villa ci sono tre chilometri di sabbia fine, i vicoli del Budello e il Muretto. L'isola Gallinara è a una breve gita in barca, e i sentieri collinari partono dalla villa. Un sentiero scende alla spiaggia in circa 20 minuti."
+  title: "A dieci minuti dalla spiaggia e dal Budello"
+  text: "Sotto la villa si stendono tre chilometri di sabbia fine, i vicoli del Budello e il Muretto. L'isola Gallinara si raggiunge con una breve gita in barca e i sentieri di collina partono dalla villa; a piedi si scende alla spiaggia in circa 20 minuti."
 ---

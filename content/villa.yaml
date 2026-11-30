@@ -112,8 +112,6 @@ house:
       en: "Four double suites in a separate wing, each with private outdoor space facing morning sun"
     - id: bathrooms
       en: "Five tiled bathrooms with walk-in showers and opening skylights"
-    - id: courtyard
-      en: "Open-air courtyard under a timber pergola linking the two wings"
     - id: patio
       en: "80 m² covered patio with sea view and ENO outdoor kitchen (electric plancha, sink, fridge)"
     - id: pool
@@ -220,7 +218,7 @@ location:
 
 services:   # all on request, paid separately, booked through the owner ("ask us")
   - { id: chef, en: "Private chef dinner on the terrace", partner: "TakeAChef" }
-  - { id: transfers, en: "Private van transfers from Nice, Monaco and Genoa airports" }
+  - { id: transfers, en: "Private van transfers from Nice and Genoa airports" }
   - { id: boat, en: "Private boat day around Gallinara Island with skipper" }
   - { id: spa, en: "Massage and beauty treatments at the villa" }
   - { id: yoga, en: "Sunrise yoga or personal training on the patio" }

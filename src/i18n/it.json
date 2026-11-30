@@ -23,7 +23,7 @@
     "fromNight": "da {priceLow} €/notte",
     "whatsapp": "Fai una domanda",
     "invite": "Verifica disponibilità",
-    "inviteLine": "Da {priceLow} € a notte fino a {guests} ospiti, più {cleaningFee} € di pulizia finale per soggiorno."
+    "inviteLine": "Da {priceLow} € a notte per un massimo di {guests} ospiti, più {cleaningFee} € di pulizia finale per soggiorno."
   },
   "common": {
     "openMaps": "Apri in Google Maps",
@@ -76,7 +76,7 @@
     "distNote": "Tempi indicativi, a seconda del traffico, soprattutto a luglio e agosto."
   },
   "services": {
-    "ask": "Chiedici"
+    "ask": "Chiedeteci"
   },
   "footer": {
     "contact": "Contatti",
@@ -105,7 +105,7 @@
     "08": "Villa in pietra su un unico livello inserita nella collina, con la piscina a sfioro davanti",
     "09": "Facciata vetrata del soggiorno che si apre sul patio coperto",
     "10": "Giardino di ulivi e arbusti mediterranei che scende verso il mare",
-    "11": "Vista aerea del tetto verde, della corte e della piscina tra gli ulivi",
+    "11": "Vista aerea del tetto verde, del patio e della piscina tra gli ulivi",
     "12": "Tavolo del patio apparecchiato per la colazione accanto alla cucina esterna",
     "13": "Salotto e tavolo del patio contro un muro a secco, colline e mare sullo sfondo",
     "14": "Cucina esterna e lungo tavolo sul patio affacciato sulla costa",
@@ -115,7 +115,7 @@
     "18": "Isola della cucina davanti a una vetrata a tutta altezza sulla baia",
     "19": "Cucina con mobili su misura in rovere e isola in pietra, porte vetrate sul giardino",
     "20": "Suite con grande finestra sul giardino e sulle colline",
-    "21": "Zona giorno open space con isola, falegnameria in rovere e lampade a sospensione",
+    "21": "Zona giorno open space con isola, mobili su misura in rovere e lampade a sospensione",
     "22": "Suite con parete a listelli in rovere, armadio a muro e letto queen-size",
     "23": "Piscina a sfioro nella luce del mattino, con il mare e la costa all'orizzonte",
     "43": "Bagno della suite con doccia walk-in, lucernari apribili e mobile in rovere",
@@ -150,7 +150,6 @@
     "Open-plan living, dining and kitchen behind floor-to-ceiling glass facing the bay": "Soggiorno, pranzo e cucina open space dietro vetrate a tutta altezza sulla baia",
     "Four double suites in a separate wing, each with private outdoor space facing morning sun": "Quattro suite matrimoniali in un'ala separata, ognuna con uno spazio esterno privato al sole del mattino",
     "Five tiled bathrooms with walk-in showers and opening skylights": "Cinque bagni piastrellati con doccia walk-in e lucernari apribili",
-    "Open-air courtyard under a timber pergola linking the two wings": "Corte a cielo aperto sotto una pergola in legno che collega le due ali",
     "80 m² covered patio with sea view and ENO outdoor kitchen (electric plancha, sink, fridge)": "Patio coperto di 80 m² con vista mare e cucina esterna ENO (plancha elettrica, lavello, frigorifero)",
     "Bocce (pétanque) court with small bar and outdoor fridge; outdoor competition table-tennis table": "Campo da bocce con piccolo bar e frigorifero esterno; tavolo da ping-pong da competizione all'aperto",
     "Roof terrace among the olive trees for sunrise and sunset": "Terrazza sul tetto tra gli ulivi, per l'alba e il tramonto",
@@ -174,8 +173,8 @@
     "11 kg washing machine and 9 kg dryer": "Lavatrice da 11 kg e asciugatrice da 9 kg",
     "Private parking for 2 cars and EV charging point": "Parcheggio privato per 2 auto e colonnina di ricarica",
     "Gas and carbon monoxide detectors, fire extinguishers": "Rilevatori di gas e di monossido di carbonio, estintori",
-    "Private wine cellar (36 bottles) with Ligurian wines available to buy": "Cantina privata (36 bottiglie) con vini liguri in vendita",
-    "3 km of fine sand beach and bagni (beach clubs)": "3 km di spiaggia di sabbia fine e bagni",
+    "Private wine cellar (36 bottles) with Ligurian wines available to buy": "Cantinetta privata (36 bottiglie) con vini liguri in vendita",
+    "3 km of fine sand beach and bagni (beach clubs)": "3 km di spiaggia di sabbia fine e stabilimenti balneari",
     "The Budello (Via XX Settembre) and the Muretto di Alassio": "Il Budello (Via XX Settembre) e il Muretto di Alassio",
     "Gallinara Island marine reserve: boat trips, snorkelling": "Riserva marina dell'isola Gallinara: gite in barca, snorkeling",
     "Riviera cycle path from Alassio towards Andora": "Pista ciclabile della Riviera da Alassio verso Andora",
@@ -190,7 +189,7 @@
     "Genoa airport (GOA)": "Aeroporto di Genova (GOA)",
     "Nice airport (NCE)": "Aeroporto di Nizza (NCE)",
     "Private chef dinner on the terrace": "Cena con chef privato in terrazza",
-    "Private van transfers from Nice, Monaco and Genoa airports": "Transfer privati in van dagli aeroporti di Nizza, Monaco e Genova",
+    "Private van transfers from Nice and Genoa airports": "Transfer privati in van dagli aeroporti di Nizza e Genova",
     "Private boat day around Gallinara Island with skipper": "Giornata in barca privata con skipper intorno all'isola Gallinara",
     "Massage and beauty treatments at the villa": "Massaggi e trattamenti di bellezza in villa",
     "Sunrise yoga or personal training on the patio": "Yoga all'alba o personal training sul patio",
@@ -203,7 +202,7 @@
     "Budello institution, seafood and pasta": "Un'istituzione del Budello, pesce e pasta",
     "Pizza by a medieval tower on the sea": "Pizza ai piedi di una torre medievale sul mare",
     "Modern, short menu, Ligurian wines": "Moderno, menu breve, vini liguri",
-    "Salt-water infinity pool facing the bay, with a hidden retractable safety cover": "Piscina a sfioro con acqua salata di fronte alla baia, con copertura di sicurezza retrattile nascosta",
+    "Salt-water infinity pool facing the bay, with a hidden retractable safety cover": "Piscina a sfioro ad acqua salata affacciata sulla baia, con copertura di sicurezza retrattile nascosta",
     "A footpath leads down to Alassio beach through Solva, about 20 minutes on foot; hill trails (Solva, Cavia, Monte Castellaro) start from the villa.": "Un sentiero scende alla spiaggia di Alassio passando per Solva, circa 20 minuti a piedi; i sentieri collinari (Solva, Cavia, Monte Castellaro) partono dalla villa."
   },
   "reviews": {

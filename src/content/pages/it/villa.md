@@ -11,8 +11,8 @@ architecture:
   title: "Parte del paesaggio"
   paragraphs:
     - "Il principio era semplice: rispettare prima di tutto il luogo. La casa segue le curve naturali della collina, tra ulivi secolari, invece di spianare il terreno per appoggiarvisi sopra."
-    - "Tutto è su un unico livello. Da un lato soggiorno, cucina e pranzo si aprono dietro vetrate a tutta altezza e proseguono sulla terrazza. Dall'altro, le suite occupano un'ala propria, tranquilla e riservata, ognuna con la vista."
-    - "Al centro, una corte a cielo aperto sotto una pergola in legno collega le due ali. Ripara dal sole estivo e dal vento dominante, e la si attraversa di continuo, tra dentro e fuori."
+    - "Tutto è su un unico livello. Da un lato soggiorno, cucina e zona pranzo si aprono con vetrate a tutta altezza e proseguono sulla terrazza. Dall'altro, le suite occupano un'ala propria, tranquilla e riservata, ognuna con la vista."
+    - "Al centro, un patio coperto sotto una pergola in legno collega le due ali. Ripara dal sole estivo e dal vento dominante, e lo si attraversa di continuo, tra dentro e fuori."
     - "I materiali vengono dal luogo: pietra locale, intonaco dai toni caldi e legno, vicini ai colori degli uliveti e della costa. Ampi sporti del tetto e terrazze coperte danno ombra in ogni stagione."
   credit: "Architettura:"
   creditNote: "Il testo riprende con parole nostre la descrizione del progetto degli architetti."
@@ -30,7 +30,7 @@ outdoors:
 sustainability:
   kicker: "Sostenibilità"
   title: "Progettata secondo i principi della casa passiva"
-  text: "La casa è pensata per consumare meno energia possibile, grazie all'orientamento, alla massa e al modo in cui l'aria la attraversa."
+  text: "La casa è pensata per consumare il meno possibile, grazie all'orientamento, alla massa termica e al modo in cui l'aria la attraversa."
 amenities:
   kicker: "Dotazioni"
   title: "Cosa troverete"
@@ -50,11 +50,11 @@ moments:
     - photo: "12"
       time: "Mattina"
       title: "Il caffè sul patio"
-      text: "La colazione è servita sul lungo tavolo sotto la pergola. Sotto, la baia è ancora piatta e silenziosa."
+      text: "Si fa colazione al lungo tavolo sotto la pergola. Più in basso, la baia è ancora piatta e silenziosa."
     - photo: "16"
       time: "Pomeriggio"
       title: "La piscina e l'orizzonte"
-      text: "La piscina a sfioro corre verso il mare. Quando non si usa, una copertura di sicurezza scompare nel bordo."
+      text: "La piscina a sfioro corre verso il mare. La copertura di sicurezza, quando non serve, scompare nel bordo."
     - photo: "52"
       time: "Sera"
       title: "La piscina al tramonto"
@@ -66,7 +66,7 @@ who:
     - title: "Famiglie"
       text: "Tutto è su un unico livello, la piscina ha una copertura di sicurezza nascosta e la spiaggia è a dieci minuti. Le quattro suite si equivalgono: i nonni hanno lo stesso comfort di tutti."
     - title: "Amici"
-      text: "Quattro suite matrimoniali uguali, una cucina esterna sotto la pergola, un campo da bocce e un tavolo da ping-pong. Le quattro suite hanno lo stesso letto queen-size e il proprio spazio esterno."
+      text: "Quattro suite matrimoniali uguali, una cucina esterna sotto la pergola, un campo da bocce e un tavolo da ping-pong. Tutte e quattro hanno lo stesso letto queen-size e il proprio spazio esterno."
     - title: "Inverno e smart working"
       text: "Internet Starlink a circa 100 Mbit/s, riscaldamento a pavimento e l'inverno mite della Riviera. Chiedeteci per i soggiorni lunghi."
 cta:
