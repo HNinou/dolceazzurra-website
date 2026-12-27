@@ -68,7 +68,7 @@ who:
     - title: "Amis"
       text: "Quatre suites doubles équivalentes, toutes avec le même lit queen-size et leur propre extérieur. Sous la pergola, une cuisine extérieure ; sous les oliviers, un terrain de pétanque et une table de ping-pong."
     - title: "Hiver et télétravail"
-      text: "Internet Starlink à environ 100 Mbit/s, chauffage au sol et la douceur de l'hiver sur la Riviera. Contactez-nous pour les longs séjours."
+      text: "Internet Starlink à environ 100 Mbit/s, chauffage au sol, piscine chauffée toute l'année et la douceur de l'hiver sur la Riviera. Contactez-nous pour les longs séjours."
 cta:
   title: "Voir les dates disponibles"
 ---

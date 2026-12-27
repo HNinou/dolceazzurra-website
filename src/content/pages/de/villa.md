@@ -68,7 +68,7 @@ who:
     - title: "Freunde"
       text: "Vier gleichwertige Doppelsuiten, eine Außenküche unter der Pergola, eine Bocciabahn und eine Tischtennisplatte. Alle vier Suiten haben dasselbe Queen-Size-Bett und einen eigenen Außenbereich."
     - title: "Winter und Homeoffice"
-      text: "Starlink-Internet mit rund 100 Mbit/s, Fußbodenheizung und der milde Winter der Riviera. Fragen Sie uns nach längeren Aufenthalten."
+      text: "Starlink-Internet mit rund 100 Mbit/s, Fußbodenheizung, ein ganzjährig beheizter Pool und der milde Winter der Riviera. Fragen Sie uns nach längeren Aufenthalten."
 cta:
   title: "Sehen Sie, welche Termine frei sind"
 ---

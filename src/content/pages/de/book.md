@@ -9,7 +9,7 @@ priceNote: "Die Preise variieren je nach Saison. Der Kalender zeigt den genauen 
 reassure:
   - "Anreise ab {checkIn} Uhr, Abreise bis {checkOut} Uhr"
   - "Bettwäsche, Handtücher, WLAN, Pool und Parkplatz inklusive"
-  - "Alles auf einer Ebene, Pool mit Sicherheitsabdeckung"
+  - "Alles auf einer Ebene, beheizter Pool mit Sicherheitsabdeckung"
 askLink: "Fragen? Schreiben Sie uns"
 sleepTitle: "Schlafmöglichkeiten"
 sleep:
@@ -33,6 +33,8 @@ faq:
     a: "Die nächsten Flughäfen sind Genua und Nizza. Von Genua sind es mit dem Auto rund {genoaTime}, von Nizza rund {niceTime}. Auf Wunsch organisieren wir einen privaten Transfer."
   - q: "Brauche ich ein Auto?"
     a: "Ja, das empfehlen wir. Die Villa liegt am Hang, rund 10 Minuten mit dem Auto vom Strand und der Stadt. Es gibt einen Privatparkplatz für 2 Autos und eine Ladestation für E-Autos."
+  - q: "Ist der Pool beheizt?"
+    a: "Ja, ganzjährig, mit einer Wärmepumpe."
   - q: "Ist der Pool kindersicher?"
     a: "Der Infinity-Pool hat eine im Boden versenkbare Sicherheitsabdeckung. Bitte schließen Sie sie immer, wenn der Pool nicht genutzt wird."
   - q: "Gibt es Treppen im Haus?"
@@ -42,7 +44,7 @@ faq:
   - q: "Gibt es eine Klimaanlage?"
     a: "Ja, eine Klimaanlage mit Heizfunktion im ganzen Haus, dazu Fußbodenheizung."
   - q: "Können wir im Winter kommen?"
-    a: "Ja. Das Haus ist beheizt und hält eine angenehme Temperatur, und die Riviera ist außerhalb der Saison ruhig und sonnig. Fragen Sie uns nach längeren Aufenthalten."
+    a: "Ja. Das Haus ist angenehm warm, der Pool ist ganzjährig beheizt, und die Riviera ist außerhalb der Saison ruhig und sonnig. Fragen Sie uns nach längeren Aufenthalten."
   - q: "Wie kommen wir zum Strand?"
     a: "Mit dem Auto sind es rund 10 Minuten zum Strand und zum Budello. Zu Fuß gehen Sie rund 20 Minuten auf einem Fußweg durch Solva hinunter."
   - q: "Wo sind die nächsten Geschäfte?"

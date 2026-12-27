@@ -115,7 +115,8 @@ house:
     - id: patio
       en: "80 m² covered patio with sea view and ENO outdoor kitchen (electric plancha, sink, fridge)"
     - id: pool
-      en: "Salt-water infinity pool facing the bay, with a hidden retractable safety cover"
+      en: "Heated salt-water infinity pool facing the bay, with a hidden retractable safety cover"
+      heated: true       # heat pump, all year round; confirmed by the owner, 2026-12-27
       salt_water: true   # confirmed by the owner, 2026-10-29
     - id: games
       en: "Bocce (pétanque) court with small bar and outdoor fridge; outdoor competition table-tennis table"

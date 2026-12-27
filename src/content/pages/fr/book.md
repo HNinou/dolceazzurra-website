@@ -9,7 +9,7 @@ priceNote: "Les tarifs varient selon la saison. Le calendrier indique le prix ex
 reassure:
   - "Arrivée à partir de {checkIn}, départ avant {checkOut}"
   - "Linge, serviettes, Wi-Fi, piscine et parking compris"
-  - "Tout de plain-pied, piscine avec couverture de sécurité"
+  - "Tout de plain-pied, piscine chauffée avec couverture de sécurité"
 askLink: "Une question ? Écrivez-nous"
 sleepTitle: "Couchages"
 sleep:
@@ -33,6 +33,8 @@ faq:
     a: "Les aéroports les plus proches sont Gênes et Nice. Depuis Gênes, comptez environ {genoaTime} en voiture, depuis Nice environ {niceTime}. Nous pouvons organiser un transfert privé."
   - q: "Faut-il une voiture ?"
     a: "Oui, c'est préférable. La villa est sur la colline, à environ 10 minutes en voiture de la plage et de la ville. Il y a un parking privé pour 2 voitures et une borne de recharge."
+  - q: "La piscine est-elle chauffée ?"
+    a: "Oui, toute l'année, par une pompe à chaleur."
   - q: "La piscine est-elle sûre pour les enfants ?"
     a: "La piscine à débordement est équipée d'une couverture de sécurité escamotable, intégrée à la plage de la piscine. Pensez à la refermer dès que personne ne se baigne."
   - q: "Y a-t-il des escaliers à l'intérieur ?"
@@ -42,7 +44,7 @@ faq:
   - q: "La villa est-elle climatisée ?"
     a: "Oui, une climatisation réversible dans toute la maison, ainsi qu'un chauffage au sol."
   - q: "Peut-on venir en hiver ?"
-    a: "Oui. La maison est chauffée et garde une température douce, et la Riviera est calme et ensoleillée hors saison. Contactez-nous pour un long séjour."
+    a: "Oui. La maison est chauffée et garde une température douce, la piscine est chauffée toute l'année, et la Riviera est calme et ensoleillée hors saison. Contactez-nous pour un long séjour."
   - q: "Comment aller à la plage ?"
     a: "Comptez environ 10 minutes en voiture jusqu'à la plage et au Budello, ou environ 20 minutes à pied par un sentier qui descend par Solva."
   - q: "Où sont les commerces les plus proches ?"

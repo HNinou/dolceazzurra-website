@@ -1,10 +1,10 @@
 ---
 title: "Villa with pool in Alassio · Villa Dolce & Azzurra"
-description: "Architect-designed villa above Alassio for 8 guests: four suites, an infinity pool and the whole bay in view. 10 minutes from the beach. Book direct."
+description: "Architect-designed villa above Alassio for 8 guests: four suites, a heated infinity pool and the whole bay in view. 10 minutes from the beach. Book direct."
 reviewed: false
 hero:
   title: "An architect's house above the bay of Alassio"
-  sub: "Four suites, an infinity pool and the whole bay in view. Ten minutes from the beach."
+  sub: "Four suites, a heated infinity pool and the whole bay in view. Ten minutes from the beach."
 intro:
   kicker: "The house"
   title: "Built into the hillside, not on top of it"
@@ -21,7 +21,7 @@ points:
       text: "An open kitchen and living room behind floor-to-ceiling glass, facing the bay. Starlink internet and underfloor heating for winter stays."
     - photo: "16"
       title: "Outside"
-      text: "A salt-water infinity pool with a hidden safety cover, a covered patio with an outdoor kitchen, and bocce and table tennis under the olive trees."
+      text: "A heated salt-water infinity pool with a hidden safety cover, a covered patio with an outdoor kitchen, and bocce and table tennis under the olive trees."
 hosts:
   kicker: "Your hosts"
   title: "Sylvie and Michel"

@@ -1,10 +1,10 @@
 ---
 title: "Villa mit Pool in Alassio · Villa Dolce & Azzurra"
-description: "Architektenvilla über Alassio für 8 Gäste: vier Suiten, Infinity-Pool und die ganze Bucht im Blick. 10 Minuten zum Strand. Direkt buchen."
+description: "Architektenvilla über Alassio für 8 Gäste: vier Suiten, beheizter Infinity-Pool und die ganze Bucht im Blick. 10 Minuten zum Strand. Direkt buchen."
 reviewed: false
 hero:
   title: "Ein Architektenhaus über der Bucht von Alassio"
-  sub: "Vier Suiten, ein Infinity-Pool und die ganze Bucht im Blick. Zehn Autominuten zum Strand."
+  sub: "Vier Suiten, ein beheizter Infinity-Pool und die ganze Bucht im Blick. Zehn Autominuten zum Strand."
 intro:
   kicker: "Das Haus"
   title: "In den Hang gebaut, nicht auf ihn gesetzt"
@@ -21,7 +21,7 @@ points:
       text: "Offene Küche und Wohnzimmer hinter raumhohen Glasfronten mit Blick auf die Bucht. Starlink-WLAN und Fußbodenheizung für Winteraufenthalte."
     - photo: "16"
       title: "Draußen"
-      text: "Salzwasser-Infinity-Pool mit versenkbarer Sicherheitsabdeckung, überdachte Terrasse mit Außenküche, Boccia und Tischtennis unter den Olivenbäumen."
+      text: "Beheizter Salzwasser-Infinity-Pool mit versenkbarer Sicherheitsabdeckung, überdachte Terrasse mit Außenküche, Boccia und Tischtennis unter den Olivenbäumen."
 hosts:
   kicker: "Ihre Gastgeber"
   title: "Sylvie und Michel"

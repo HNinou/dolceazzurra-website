@@ -68,7 +68,7 @@ who:
     - title: "Amici"
       text: "Quattro suite matrimoniali uguali, una cucina esterna sotto la pergola, un campo da bocce e un tavolo da ping-pong. Tutte e quattro hanno lo stesso letto queen-size e il proprio spazio esterno."
     - title: "Inverno e smart working"
-      text: "Internet Starlink a circa 100 Mbit/s, riscaldamento a pavimento e l'inverno mite della Riviera. Chiedeteci per i soggiorni lunghi."
+      text: "Internet Starlink a circa 100 Mbit/s, riscaldamento a pavimento, piscina riscaldata tutto l'anno e l'inverno mite della Riviera. Chiedeteci per i soggiorni lunghi."
 cta:
   title: "Scopri le date libere"
 ---

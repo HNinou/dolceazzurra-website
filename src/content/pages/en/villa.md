@@ -68,7 +68,7 @@ who:
     - title: "Friends"
       text: "Four equal double suites, each with the same queen-size bed and its own outdoor space, plus an outdoor kitchen under the pergola, a bocce court and a table-tennis table."
     - title: "Winter and remote work"
-      text: "Starlink internet at about 100 Mbit/s, underfloor heating and the mild Riviera winter. Ask us about longer stays."
+      text: "Starlink internet at about 100 Mbit/s, underfloor heating, a pool heated all year round and the mild Riviera winter. Ask us about longer stays."
 cta:
   title: "See which dates are free"
 ---

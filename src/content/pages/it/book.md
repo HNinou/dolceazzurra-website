@@ -9,7 +9,7 @@ priceNote: "Le tariffe variano secondo la stagione. Il calendario mostra il prez
 reassure:
   - "Check-in dalle {checkIn}, check-out entro le {checkOut}"
   - "Biancheria, asciugamani, Wi-Fi, piscina e parcheggio inclusi"
-  - "Tutto su un unico livello, piscina con copertura di sicurezza"
+  - "Tutto su un unico livello, piscina riscaldata con copertura di sicurezza"
 askLink: "Domande? Scriveteci"
 sleepTitle: "Posti letto"
 sleep:
@@ -33,6 +33,8 @@ faq:
     a: "Gli aeroporti più vicini sono Genova e Nizza. Da Genova ci vuole circa {genoaTime} in auto, da Nizza circa {niceTime}. Possiamo organizzare un transfer privato."
   - q: "Serve l'auto?"
     a: "Sì, la consigliamo. La villa è in collina, a circa 10 minuti d'auto dalla spiaggia e dal paese. C'è un parcheggio privato per 2 auto e una colonnina di ricarica."
+  - q: "La piscina è riscaldata?"
+    a: "Sì, tutto l'anno, con una pompa di calore."
   - q: "La piscina è sicura per i bambini?"
     a: "La piscina a sfioro ha una copertura di sicurezza retrattile nascosta nel bordo. Chiudetela ogni volta che la piscina non è in uso."
   - q: "Ci sono scale all'interno?"
@@ -42,7 +44,7 @@ faq:
   - q: "C'è l'aria condizionata?"
     a: "Sì, aria condizionata reversibile in tutta la casa, oltre al riscaldamento a pavimento."
   - q: "Si può venire d'inverno?"
-    a: "Sì. La casa è riscaldata e mantiene una temperatura mite, e fuori stagione la Riviera è tranquilla e soleggiata. Chiedeteci per i soggiorni lunghi."
+    a: "Sì. La casa è riscaldata e mantiene una temperatura mite; anche la piscina è riscaldata, tutto l'anno. Fuori stagione la Riviera è tranquilla e soleggiata. Chiedeteci per i soggiorni lunghi."
   - q: "Come si va in spiaggia?"
     a: "In auto ci vogliono circa 10 minuti fino alla spiaggia e al Budello; a piedi circa 20 minuti, lungo un sentiero che scende passando per Solva."
   - q: "Dove sono i negozi più vicini?"

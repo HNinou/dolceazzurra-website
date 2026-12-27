@@ -159,3 +159,9 @@ Not done (needs the owner): photos of all four suites and more bathrooms; courty
 - Privacy page (EN/IT/DE): the booking calendar is on the home page and the Book page (FR was already fixed).
 - German breakfast line no longer implies a breakfast service ("Gefrühstückt wird am langen Tisch…").
 - The hosts' text keeps its "touche de luxe" (owner's choice). Every file stays `reviewed: false`.
+
+## Heated pool (2026-12-27)
+
+- Owner fact: the pool is heated all year round by a heat pump (`villa.yaml`, `heated: true`). No temperature or heating cost is stated.
+- Placements approved by the owner, in all four languages: home hero line, facts strip ("Heated pool" replaces "Infinity pool"), "Outside" card and meta description; Villa page outdoor list and winter stays; Book page key points, a new FAQ question and the winter answer.
+- One AI reviewer per language checked the wording; three Italian, one German and one French correction applied. Files stay `reviewed: false`.

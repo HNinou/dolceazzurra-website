@@ -1,10 +1,10 @@
 ---
 title: "Villa con piscina ad Alassio · Villa Dolce & Azzurra"
-description: "Villa d’architetto sopra Alassio per 8 ospiti: quattro suite, piscina a sfioro e tutta la baia davanti. Spiaggia a 10 minuti. Prenota direttamente."
+description: "Villa d’architetto sopra Alassio per 8 ospiti: quattro suite, piscina a sfioro riscaldata e tutta la baia davanti. Spiaggia a 10 minuti. Prenota direttamente."
 reviewed: false
 hero:
   title: "Una casa d'architetto sopra la baia di Alassio"
-  sub: "Quattro suite, una piscina a sfioro e tutta la baia davanti. A dieci minuti dalla spiaggia."
+  sub: "Quattro suite, una piscina a sfioro riscaldata e tutta la baia davanti. A dieci minuti dalla spiaggia."
 intro:
   kicker: "La casa"
   title: "Dentro la collina, non sopra"
@@ -21,7 +21,7 @@ points:
       text: "Cucina aperta e soggiorno dietro vetrate a tutta altezza, di fronte alla baia. Wi-Fi Starlink e riscaldamento a pavimento per i soggiorni invernali."
     - photo: "16"
       title: "Fuori"
-      text: "Piscina a sfioro ad acqua salata con copertura di sicurezza nascosta, patio coperto con cucina esterna, bocce e ping-pong sotto gli ulivi."
+      text: "Piscina a sfioro ad acqua salata riscaldata con copertura di sicurezza nascosta, patio coperto con cucina esterna, bocce e ping-pong sotto gli ulivi."
 hosts:
   kicker: "I padroni di casa"
   title: "Sylvie e Michel"

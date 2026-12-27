@@ -9,7 +9,7 @@ priceNote: "Rates vary by season. The calendar shows the exact price for your da
 reassure:
   - "Check-in from {checkIn}, check-out by {checkOut}"
   - "Linen, towels, Wi-Fi, pool and parking included"
-  - "All on one level, pool with a safety cover"
+  - "All on one level, heated pool with a safety cover"
 askLink: "Questions? Write to us"
 sleepTitle: "Sleeping arrangements"
 sleep:
@@ -33,6 +33,8 @@ faq:
     a: "The nearest airports are Genoa and Nice. From Genoa it is about {genoaTime} by car, from Nice about {niceTime}. We can arrange a private transfer."
   - q: "Do I need a car?"
     a: "We recommend one. The villa is on the hillside, about 10 minutes by car from the beach and the town, or about 20 minutes on foot down the footpath. There is private parking for two cars and an EV charging point."
+  - q: "Is the pool heated?"
+    a: "Yes, all year round, by a heat pump."
   - q: "Is the pool safe for children?"
     a: "The infinity pool has a retractable safety cover hidden in the deck. Please close it whenever the pool is not in use."
   - q: "Are there stairs inside?"
@@ -42,7 +44,7 @@ faq:
   - q: "Is there air conditioning?"
     a: "Yes, reversible air conditioning throughout, plus underfloor heating."
   - q: "Can we stay in winter?"
-    a: "Yes. Underfloor heating and the house's thick walls keep it comfortable, and the Riviera is quiet and sunny out of season. Ask us about longer stays."
+    a: "Yes. Underfloor heating and the house's thick walls keep it comfortable, the pool is heated all year round, and the Riviera is quiet and sunny out of season. Ask us about longer stays."
   - q: "How do we get to the beach?"
     a: "It is about 10 minutes by car to the beach and the Budello, or about 20 minutes on foot down a footpath through Solva."
   - q: "Where are the nearest shops?"
