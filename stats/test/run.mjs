@@ -35,13 +35,16 @@ try {
 
   ok('view accepted', await send({ t: 'v', id: id('a'), p: '/fr/', r: 'https://www.google.fr/', l: 'fr-FR', w: 390 }), 204);
   ok('second page', await send({ t: 'v', id: id('b'), p: '/fr/book/', r: SITE + '/fr/', l: 'fr-FR', w: 390 }), 204);
-  ok('other device', await send({ t: 'v', id: id('c'), p: '/', r: '', l: 'de-DE', w: 1440 }, { 'user-agent': MAC }), 204);
   ok('time', await send({ t: 'p', id: id('a'), s: 40, d: 80 }), 204);
   await send({ t: 'p', id: id('a'), s: 25, d: 50 });
   await send({ t: 'p', id: id('b'), s: 999999, d: 900 });
   await send({ t: 'e', id: id('b'), n: 'continue-booking' }); await send({ t: 'e', id: id('b'), n: 'continue-booking' });
   await send({ t: 'e', id: id('a'), n: 'faq', v: "x'); DROP TABLE visits;--" });
   await send({ t: 'e', id: id('z'), n: 'whatsapp' });
+  // a click and a reading time that overtake their page must still be counted
+  const early = [send({ t: 'e', id: id('c'), n: 'calendar-seen' }), send({ t: 'p', id: id('c'), s: 12, d: 30 })];
+  await new Promise((r) => setTimeout(r, 200));
+  ok('other device', await send({ t: 'v', id: id('c'), p: '/', r: '', l: 'de-DE', w: 1440 }, { 'user-agent': MAC }), 204); await Promise.all(early);
   ok('unknown action refused', await send({ t: 'e', id: id('a'), n: 'hack' }), 400);
   ok('other website refused', await send({ t: 'v', id: id('d'), p: '/' }, { origin: 'https://evil.example' }), 403);
   ok('no origin refused', await send({ t: 'v', id: id('d'), p: '/' }, { origin: '' }), 403);
@@ -62,8 +65,9 @@ try {
   const get = (p) => fetch(U + p, { headers: { cookie } }).then((r) => r.json());
   const R = 'from=2026-01-01&to=2099-01-01';
   const s = await get('/api/stats?' + R);
-  ok('totals', s.total, { visits: 2, visitors: 2, views: 3, seconds: 3640, short: 0 });
-  ok('time keeps the highest, capped', [s.pages.find((p) => p.k === 'book').seconds, s.pages.find((p) => p.k === 'home').seconds], [3600, 40]);
+  ok('totals', s.total, { visits: 2, visitors: 2, views: 3, seconds: 1826, short: 0 });
+  ok('time keeps the highest, capped', [s.pages.find((p) => p.k === 'book').seconds, s.pages.find((p) => p.k === 'home').seconds], [3600, 26]);
+  ok('click that arrived before its page is counted', s.actions.find((a) => a.k === 'calendar-seen')?.n, 1);
   ok('sources', s.sources, [{ k: 'Direct', n: 1 }, { k: 'Google', n: 1 }]);
   ok('devices', s.devices.map((d) => d.k).sort(), ['Computer', 'Phone']);
   ok('booking counted once', s.actions.find((a) => a.k === 'continue-booking').n, 1);
@@ -78,7 +82,7 @@ try {
   await fetch(U + '/__scheduled'); // must leave today's key alone
   for (let i = 0; i < 10; i++) await login('bad');
   ok('locked after 10 wrong tries, even with the right password', (await login('test-password-1')).headers.get('location'), '/?e=wait');
-  ok('photo clicks capped at 40 per page', sql("SELECT COUNT(*) AS n FROM events WHERE name = 'photo'")[0].n, 40);
+  ok('signals capped at 40 per page', sql(`SELECT COUNT(*) AS n FROM events WHERE view = '${id('c')}'`)[0].n, 40);
   ok('today\'s key kept', sql('SELECT COUNT(*) AS n FROM salts')[0].n, 1);
   ok('no IP address or browser text stored', JSON.stringify([sql('SELECT * FROM visits'), sql('SELECT * FROM views'), sql('SELECT * FROM events')]).match(/1\.2\.3\.4|Mozilla/), null);
   console.log(`\n${n} checks passed`);

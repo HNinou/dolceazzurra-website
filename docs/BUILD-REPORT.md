@@ -173,6 +173,7 @@ Not done (needs the owner): photos of all four suites and more bathrooms; courty
 - `CLAUDE.md` rule 2.6 (no analytics) was changed to allow this one service, because the owner approved it. The check scripts were not changed.
 - Privacy page: one paragraph in four languages, kept short at the owner's request, with an opt-out link (`/#stats-off`). It has not been reviewed by a lawyer.
 - The dashboard password exists only on Cloudflare. To change it, run `npx wrangler secret put PASSWORD` in `stats/`.
-- Checks: `npm test` in `stats/` (47 checks), plus browser tests on a local copy, including the real Hostaway calendar.
+- Checks: `npm test` in `stats/` (48 checks), plus browser tests on a local copy, including the real Hostaway calendar.
+- After going live, the counter was made to wait for a page before saving its clicks; a few signals arrived first and were dropped.
 - For the owner: download a backup from the dashboard once or twice a year.
 - Header: the current language now lines up with the others (it sat slightly too high).

@@ -19,10 +19,10 @@ const reply = (body, status = 200, extra = {}) => new Response(body, { status, h
 const json = (o, status = 200) => reply(JSON.stringify(o), status, { 'content-type': 'application/json; charset=utf-8' });
 
 export default {
-  async fetch(req, env) {
+  async fetch(req, env, ctx) {
     const url = new URL(req.url);
     try {
-      if (url.pathname === '/c') return await collect(req, env);
+      if (url.pathname === '/c') return await collect(req, env, ctx);
       if (url.pathname === '/robots.txt') return reply('User-agent: *\nDisallow: /\n', 200, { 'content-type': 'text/plain' });
       if (url.pathname === '/login' && req.method === 'POST') return await login(req, env, url);
       if (url.pathname === '/logout' && req.method === 'POST') return reply(null, 303, { location: '/', 'set-cookie': cookie('', 0, url) });
@@ -51,7 +51,7 @@ export default {
 };
 
 // ---------- receiving ----------
-async function collect(req, env) {
+async function collect(req, env, ctx) {
   const site = env.SITE_HOST;
   const origin = req.headers.get('origin') || '';
   const allowed = origin === `https://${site}` || (env.DEV_ORIGIN && origin === env.DEV_ORIGIN);
@@ -65,14 +65,29 @@ async function collect(req, env) {
   const ua = req.headers.get('user-agent') || '';
   if (isBot(ua)) return done(204);
 
-  if (m.t === 'v') await addView(m, req, env, ua);
-  else if (m.t === 'p') await env.DB.prepare('UPDATE views SET seconds = MAX(COALESCE(seconds, 0), ?), scroll = MAX(COALESCE(scroll, 0), ?) WHERE id = ? AND ts > ?')
+  if (m.t !== 'v' && m.t !== 'p' && !(m.t === 'e' && EVENTS.includes(m.n))) return done(400);
+  // keep going even if the visitor's page closes in the meantime
+  const work = save(m, req, env, ua); ctx.waitUntil(work); await work;
+  return done(204);
+}
+
+/** Signals travel separately, so a click can arrive just before the page it belongs to. Wait briefly for the page. */
+async function pageKnown(db, id) {
+  for (const wait of [0, 300, 900, 2000]) {
+    if (wait) await new Promise((r) => setTimeout(r, wait));
+    if (await db.prepare('SELECT 1 AS x FROM views WHERE id = ?').bind(id).first('x')) return true;
+  }
+  return false;
+}
+
+async function save(m, req, env, ua) {
+  if (m.t === 'v') return addView(m, req, env, ua);
+  if (!(await pageKnown(env.DB, m.id))) return;
+  if (m.t === 'p') await env.DB.prepare('UPDATE views SET seconds = MAX(COALESCE(seconds, 0), ?), scroll = MAX(COALESCE(scroll, 0), ?) WHERE id = ? AND ts > ?')
     .bind(int(m.s, 0, 3600), int(m.d, 0, 100), m.id, Date.now() - 864e5).run();
-  else if (m.t === 'e' && EVENTS.includes(m.n)) await env.DB.prepare(`INSERT OR IGNORE INTO events (view, visit, day, ts, page, name, label)
+  else await env.DB.prepare(`INSERT OR IGNORE INTO events (view, visit, day, ts, page, name, label)
       SELECT id, visit, day, ?, page, ?, ? FROM views WHERE id = ? AND ts > ? AND (SELECT COUNT(*) FROM events WHERE view = ?) < 40`)
     .bind(Date.now(), m.n, clean(m.v, 80), m.id, Date.now() - 864e5, m.id).run();
-  else return done(400);
-  return done(204);
 }
 
 async function addView(m, req, env, ua) {
