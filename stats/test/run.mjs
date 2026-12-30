@@ -5,8 +5,9 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import assert from 'node:assert/strict';
 import * as C from '../src/classify.js';
+import { SITES, siteOf } from '../src/sites.js';
 
-const dir = mkdtempSync(path.join(tmpdir(), 'villa-stats-')), PORT = 8791, U = `http://localhost:${PORT}`, SITE = 'https://www.dolceazzurra.com';
+const dir = mkdtempSync(path.join(tmpdir(), 'villa-stats-')), PORT = 8791, U = `http://localhost:${PORT}`, SITE = 'https://www.dolceazzurra.com', CHALET = 'https://www.lesalpagesdusoleil.com';
 const wr = path.resolve('node_modules/.bin/wrangler');
 const PHONE = 'Mozilla/5.0 (iPhone; CPU iPhone OS 19_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/19.0 Mobile/15E148 Safari/604.1';
 const MAC = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36';
@@ -19,14 +20,18 @@ ok('Instagram', C.source('https://l.instagram.com/?u=x', '', 'www.dolceazzurra.c
 ok('own site is Direct', C.source(SITE + '/villa/', '', 'www.dolceazzurra.com'), 'Direct');
 ok('utm wins', C.source('https://x.com', 'Instagram', 'www.dolceazzurra.com'), 'Instagram');
 ok('newsletter', C.source('', 'Newsletter', 'www.dolceazzurra.com'), 'newsletter');
-ok('page fr', C.pageOf('/fr/villa/'), { locale: 'fr', page: 'villa' });
-ok('page home', C.pageOf('/'), { locale: 'en', page: 'home' });
-ok('page unknown', C.pageOf('/wp-admin/x'), { locale: 'en', page: '404' });
+ok('page fr', C.pageOf('/fr/villa/', SITES.villa), { locale: 'fr', page: 'villa' });
+ok('page home', C.pageOf('/', SITES.villa), { locale: 'en', page: 'home' });
+ok('page unknown', C.pageOf('/wp-admin/x', SITES.villa), { locale: 'en', page: '404' });
+ok('chalet: French is at the root', [C.pageOf('/', SITES.chalet), C.pageOf('/en/winter/', SITES.chalet), C.pageOf('/villa/', SITES.chalet)], [{ locale: 'fr', page: 'home' }, { locale: 'en', page: 'winter' }, { locale: 'fr', page: '404' }]);
+ok('property by domain', [siteOf(SITE), siteOf(CHALET), siteOf('https://lesalpagesdusoleil.com.evil.example'), siteOf('null'), siteOf(''), siteOf('http://localhost:4322')], ['villa', 'chalet', null, null, null, null]);
+ok('property on this computer', siteOf('http://localhost:4322', 'villa=http://localhost:4321 chalet=http://localhost:4322'), 'chalet');
+ok('from one property to the other', C.source('https://www.dolceazzurra.com/', '', 'www.lesalpagesdusoleil.com'), 'Dolce & Azzurra website');
 ok('iPad posing as Mac', C.device(MAC, -1024), 'Tablet');
 ok('bot', [C.isBot('Mozilla/5.0 (compatible; Googlebot/2.1)'), C.isBot(MAC), C.isBot('')], [true, false, true]);
 
 execFileSync(wr, ['d1', 'migrations', 'apply', 'villa-stats', '--local', '--persist-to', dir], { stdio: 'ignore', env: { ...process.env, CI: '1' } });
-const srv = spawn(wr, ['dev', '--port', PORT, '--persist-to', dir, '--test-scheduled', '--var', 'PASSWORD:test-password-1', '--var', 'SAMPLE:'], { stdio: ['ignore', 'pipe', 'pipe'], detached: true });
+const srv = spawn(wr, ['dev', '--port', PORT, '--persist-to', dir, '--test-scheduled', '--var', 'PASSWORD:test-password-1', '--var', 'SAMPLE:', '--var', 'DEV_ORIGINS:'], { stdio: ['ignore', 'pipe', 'pipe'], detached: true });
 let log = ''; srv.stdout.on('data', (d) => log += d); srv.stderr.on('data', (d) => log += d);
 const send = (o, h = {}) => fetch(U + '/c', { method: 'POST', body: typeof o === 'string' ? o : JSON.stringify(o), headers: { origin: SITE, 'user-agent': PHONE, 'cf-connecting-ip': '1.2.3.4', ...h } }).then((r) => r.status);
 const id = (c) => c.repeat(24);
@@ -79,6 +84,19 @@ try {
   ok('export wrong table', (await fetch(U + '/api/export?table=salts', { headers: { cookie } })).status, 400);
   ok('years', (await get('/api/years')).months.map((m) => [m.visits, m.bookings]), [[2, 1]]);
   ok('CSP', /default-src 'none'/.test((await fetch(U)).headers.get('content-security-policy')), true);
+  // the second property: same person, same day, same phone
+  ok('chalet view accepted', await send({ t: 'v', id: id('1'), p: '/', r: 'https://www.google.fr/', l: 'fr-FR', w: 390 }, { origin: CHALET }), 204);
+  await send({ t: 'v', id: id('2'), p: '/en/winter/', l: 'fr-FR', w: 390 }, { origin: CHALET }); await send({ t: 'e', id: id('2'), n: 'calendar-used' }, { origin: CHALET });
+  const [both, villa, chalet] = await Promise.all(['', '&site=villa', '&site=chalet'].map((x) => get('/api/stats?' + R + x)));
+  ok('visits per property', [both, villa, chalet].map((x) => x.total.visits), [3, 2, 1]);
+  ok('villa figures unchanged', { ...villa.total }, s.total);
+  ok('chalet pages', chalet.pages.map((p) => p.k).sort(), ['home', 'winter']);
+  ok('chalet language', chalet.locales, [{ k: 'fr', n: 1 }]);
+  ok('side by side', both.sites, [{ k: 'chalet', n: 1, calendar: 1, booking: 0 }, { k: 'villa', n: 2, calendar: 0, booking: 1 }]);
+  ok('years per property', (await Promise.all(['', '?site=villa', '?site=chalet'].map((x) => get('/api/years' + x)))).map((y) => y.months.map((m) => [m.visits, m.bookings])), [[[3, 1]], [[2, 1]], [[1, 0]]]);
+  ok('unknown property is empty', (await get('/api/stats?' + R + '&site=x')).total.visits, 0);
+  ok('nobody can be followed between properties', sql('SELECT COUNT(DISTINCT visitor) AS n FROM visits')[0].n, 3);
+  ok('backup says which property', (await get('/api/export?table=visits')).rows.map((r) => r.site), ['villa', 'villa', 'chalet']);
   await fetch(U + '/__scheduled'); // must leave today's key alone
   for (let i = 0; i < 10; i++) await login('bad');
   ok('locked after 10 wrong tries, even with the right password', (await login('test-password-1')).headers.get('location'), '/?e=wait');

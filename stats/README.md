@@ -1,10 +1,11 @@
-# Villa statistics
+# Visitor statistics
 
-Our own visit counter: no cookies, no IP addresses stored, data kept for good. It runs on a free Cloudflare account and is separate from the website.
+Our own visit counter for two websites, www.dolceazzurra.com and www.lesalpagesdusoleil.com: no cookies, no IP addresses stored, data kept for good. It runs on a free Cloudflare account and is separate from the websites.
 
 - `src/worker.js` receives visits (`/c`) and shows the private dashboard (`/`). `src/queries.js` does the sums, `src/classify.js` turns raw data into plain words.
-- `src/scripts/stats.ts` in the website sends the visits. It is only included when `src/lib/stats.ts` has an address.
-- To tell two visits apart, IP address + browser are mixed with a random key and turned into a code. The key is deleted every night, so codes cannot be traced back or linked from one day to the next.
+- `src/sites.js` lists the properties. The domain a visit comes from decides which property it belongs to. A new property needs a line there, its name in `src/dashboard.html`, and the counter on its website.
+- `src/scripts/stats.ts` in each website sends the visits (the chalet has its own copy). It is only included when `src/lib/stats.ts` has an address.
+- To tell two visits apart, website + IP address + browser are mixed with a random key and turned into a code. The key is deleted every night, so codes cannot be traced back or linked from one day or one website to the next.
 
 ## Try it on this computer (invented data)
 
@@ -23,3 +24,5 @@ Our own visit counter: no cookies, no IP addresses stored, data kept for good. I
 3. `npx wrangler d1 migrations apply villa-stats --remote`
 4. `npx wrangler secret put PASSWORD` (the owner types it, 10 characters or more; never write it in a file)
 5. `npm run deploy`, then put the address it prints in `src/lib/stats.ts`
+
+To update it later: apply new migrations (step 3) first, then deploy (step 5).

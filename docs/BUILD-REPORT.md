@@ -176,4 +176,5 @@ Not done (needs the owner): photos of all four suites and more bathrooms; courty
 - Checks: `npm test` in `stats/` (48 checks), plus browser tests on a local copy, including the real Hostaway calendar.
 - After going live, the counter was made to wait for a page before saving its clicks; a few signals arrived first and were dropped.
 - For the owner: download a backup from the dashboard once or twice a year.
+- The same service now also counts www.lesalpagesdusoleil.com (repo `lads-website`), at the owner's request. The dashboard has a switch: both properties, or one. Visits recorded before this belong to the villa. A visitor gets a different code on each website, so nobody can be followed from one to the other. `npm test` now has 62 checks.
 - Header: the current language now lines up with the others (it sat slightly too high).

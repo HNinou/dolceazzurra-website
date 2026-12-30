@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Villa statistics</title>
+<title>Visitor statistics</title>
 <style nonce="__NONCE__">
 :root { --bg:#F4EFE8; --card:#FBF9F5; --ink:#23251F; --soft:#55574F; --line:#DDD5C9; --blue:#1F6FA8; --wash:#DCE7EF; --past:#9A948A; --good:#2F6B3C; --bad:#9A3B26; }
 * { box-sizing:border-box; }
@@ -35,23 +35,25 @@ button { cursor:pointer; } button:hover { border-color:var(--blue); } :focus-vis
 .row span:first-child { overflow-wrap:anywhere; } .row .n { font-variant-numeric:tabular-nums; white-space:nowrap; } .row small { color:var(--soft); margin-left:.45rem; }
 .row i { position:absolute; left:0; bottom:3px; height:4px; border-radius:0 4px 4px 0; background:var(--blue); min-width:2px; }
 button.row:hover span:first-child { text-decoration:underline; }
+.sites { display:flex; flex-wrap:wrap; gap:.4rem; margin:0 0 .8rem; } .sites button[aria-pressed=true] { background:var(--ink); color:#fff; border-color:var(--ink); }
 .tabs { display:flex; flex-wrap:wrap; gap:.3rem; margin-top:.5rem; } .tabs button { font-size:.875rem; border-color:transparent; background:none; padding:.3rem .6rem; } .tabs button[aria-pressed=true] { background:var(--wash); }
 .scroll { overflow-x:auto; } table { border-collapse:collapse; width:100%; margin-top:.6rem; font-variant-numeric:tabular-nums; } th,td { padding:.45rem .6rem; text-align:right; border-top:1px solid var(--line); white-space:nowrap; } th { font-weight:500; color:var(--soft); font-size:.875rem; border-top:0; } th:first-child,td:first-child { text-align:left; padding-left:.1rem; } tbody th { border-top:1px solid var(--line); color:var(--ink); font-size:1rem; font-weight:400; } td button { border:0; background:none; padding:0; text-align:left; min-height:32px; } td button:hover { text-decoration:underline; }
 .total td,.total th { font-weight:600; }
 a { color:var(--blue); } .card .bar { margin:.7rem 0; } details { margin-top:.6rem; }
-@media (max-width:30rem) { th,td { padding:.45rem .3rem; } #pages th { white-space:normal; vertical-align:bottom; } #pages table { font-size:.9rem; } }
+@media (max-width:30rem) { th,td { padding:.45rem .3rem; } #pages th,#sidetable th,#sidetable td { white-space:normal; vertical-align:bottom; } #pages table,#sidetable table { font-size:.875rem; } #pages th,#sidetable th { font-size:.8125rem; } #pages td,#pages th,#sidetable td,#sidetable th { padding-inline:.2rem; } }
 .empty { color:var(--soft); margin:.8rem 0 0; } .busy { opacity:.55; } details summary { cursor:pointer; min-height:32px; color:var(--soft); font-size:.875rem; }
 .login { max-width:22rem; margin:18vh auto 0; } .login label { display:block; margin:1rem 0 .3rem; } .login input,.login button { width:100%; } .login button { margin-top:.8rem; } .err { color:var(--bad); }
 </style>
 </head>
-<body data-view="__VIEW__" data-sample="__SAMPLE__" data-site="__SITE__">
+<body data-view="__VIEW__" data-sample="__SAMPLE__">
 <main class="wrap login card" id="login" hidden>
-  <h1>Villa statistics</h1>
+  <h1>Visitor statistics</h1>
   <form method="post" action="/login"><label for="pw">Password</label><input id="pw" name="password" type="password" autocomplete="current-password" required><p class="err" role="alert">__NOTE__</p><button class="primary">Sign in</button></form>
 </main>
 <main class="wrap" id="app" hidden>
   <p class="sample" id="sample" hidden><strong>Sample data.</strong> These numbers are invented to show how the page works. They are not real visits.</p>
-  <div class="top"><div><h1>Villa statistics</h1><p class="sub" id="range"></p></div><form method="post" action="/logout"><button>Sign out</button></form></div>
+  <div class="top"><div><h1>Visitor statistics</h1><p class="sub" id="range"></p></div><form method="post" action="/logout"><button>Sign out</button></form></div>
+  <div class="sites" id="sites" role="group" aria-label="Property"></div>
   <div class="bar">
     <select id="period" aria-label="Period"><option value="d0">Today</option><option value="d7">Last 7 days</option><option value="d30" selected>Last 30 days</option><option value="d90">Last 90 days</option><option value="month">This month</option><option value="year">This year</option><option value="d365">Last 12 months</option><option value="all">Everything</option><option value="custom">Choose dates</option></select>
     <span id="custom" class="bar" hidden><input type="date" id="from" aria-label="From"><input type="date" id="to" aria-label="To"></span>
@@ -61,6 +63,7 @@ a { color:var(--blue); } .card .bar { margin:.7rem 0; } details { margin-top:.6r
   <p class="err" id="problem" role="alert" hidden></p>
   <div id="content">
     <div class="grid tiles" id="tiles"></div>
+    <div class="grid" id="side" hidden><section class="card"><h2>Side by side</h2><div class="scroll" id="sidetable"></div></section></div>
     <div class="grid"><section class="card"><h2>Visits</h2><div class="legend" id="legend"></div><div id="chart"></div><details><summary>Show as a table</summary><div class="scroll" id="charttable"></div></details></section></div>
     <div class="grid two">
       <section class="card"><h2>From visit to booking</h2><p class="sub">Visits that reached each step. The booking itself is counted in Hostaway.</p><div id="funnel"></div></section>
@@ -74,12 +77,13 @@ a { color:var(--blue); } .card .bar { margin:.7rem 0; } details { margin-top:.6r
     </div>
     <p class="sub">Click any line to see only those visits.</p>
   </div>
-  <div class="grid"><section class="card"><h2>Year by year</h2><p class="sub">All visits, whatever is chosen above.</p><div class="tabs" id="yeartabs"></div><div class="scroll" id="years"></div></section>
-  <section class="card"><h2>Backup and settings</h2><p class="sub">Keep a copy of everything, for example once or twice a year. The files open in Excel or Numbers.</p><div class="bar" id="backup"></div><p class="sub">To stop counting your own visits, open these links once on each of your devices: <a id="off" rel="noopener" target="_blank">don't count this device</a> · <a id="on" rel="noopener" target="_blank">count it again</a></p></section></div>
+  <div class="grid"><section class="card"><h2>Year by year</h2><p class="sub">All visits to the chosen property, whatever the dates and filters above.</p><div class="tabs" id="yeartabs"></div><div class="scroll" id="years"></div></section>
+  <section class="card"><h2>Backup and settings</h2><p class="sub">Keep a copy of everything, for example once or twice a year. The files open in Excel or Numbers.</p><div class="bar" id="backup"></div><p class="sub">To stop counting your own visits, open these links once on each of your devices, for each website:</p><div id="own"></div></section></div>
 </main>
 <script nonce="__NONCE__">
 const $ = (id) => document.getElementById(id), B = document.body.dataset;
-const PAGE = { home:'Home', villa:'The Villa', gallery:'Gallery', alassio:'Alassio', services:'Services', book:'Book', legal:'Legal notice', privacy:'Privacy', 404:'Page not found' };
+const SITE = { villa:['Dolce & Azzurra', 'https://www.dolceazzurra.com'], chalet:['Les Alpages du Soleil', 'https://www.lesalpagesdusoleil.com'] };
+const PAGE = { home:'Home', villa:'The Villa', chalet:'The Chalet', gallery:'Gallery', alassio:'Alassio', winter:'Winter', summer:'Summer', access:'Getting here', services:'Services', book:'Book', legal:'Legal notice', terms:'Booking terms', privacy:'Privacy', 404:'Page not found' };
 const ACT = { 'check-dates':'“Check dates” button', 'calendar-seen':'Saw the calendar', 'calendar-used':'Used the calendar', 'continue-booking':'“Continue to booking”', whatsapp:'WhatsApp', phone:'Phone number', email:'Email', instagram:'Instagram', map:'Google Maps', photo:'Enlarged a photo', faq:'Opened a question', language:'Changed language', link:'Other links' };
 const lang = new Intl.DisplayNames('en', { type:'language' }), region = new Intl.DisplayNames('en', { type:'region' });
 const LABEL = { page:(k)=>PAGE[k]||k, entry:(k)=>PAGE[k]||k, action:(k)=>ACT[k]||k, locale:(k)=>lang.of(k), country:(k)=>k==='?'?'Unknown':k==='T1'?'Tor':safe(()=>region.of(k),k), device:(k)=>k, source:(k)=>k, campaign:(k)=>k, browser:(k)=>k, os:(k)=>k };
@@ -98,7 +102,7 @@ const nice = (s, y = true) => D(s).toLocaleDateString('en-GB', { timeZone:'UTC',
 const span = (r) => r.from === r.to ? nice(r.from) : `${nice(r.from)} – ${nice(r.to)}`;
 const days = (a, b) => Math.round((D(b) - D(a)) / 864e5);
 
-let today, months = [], filters = {}, metric = 'visits', run = 0, last = null;
+let site = '', today, months = [], filters = {}, metric = 'visits', run = 0, last = null;
 const tabState = { from:0, who:0, detail:0 };
 
 async function api(path) { const r = await fetch(path); if (r.status === 401) { location.reload(); throw new Error('signed out'); } if (!r.ok) throw new Error('server'); return r.json(); }
@@ -120,7 +124,7 @@ async function load() {
   const me = ++run, r = range(), p = previous(r);
   $('content').classList.add('busy'); $('problem').hidden = true;
   try {
-    const ask = (x) => api('/api/stats?' + new URLSearchParams({ ...x, ...filters }));
+    const ask = (x) => api('/api/stats?' + new URLSearchParams({ ...x, ...filters, ...(site && { site }) }));
     const [now, old] = await Promise.all([ask(r), p ? ask(p) : null]);
     if (me !== run) return;
     last = old && old.total.visits ? { r, p, now, old, part:p.from.slice(0, 7) < months[0].m } : { r, p:null, now, old:null, none:!!p }; draw();
@@ -141,6 +145,10 @@ function draw() {
     tile('Visits', num(t.visits), t.visits, o?.visits, ok), tile('Pages opened', num(t.views), t.views, o?.views, ok),
     tile('Average time per visit', time(t.seconds), t.seconds, o?.seconds, ok), tile('Stayed or clicked', pct(t.visits - t.short, t.visits), t.visits && (t.visits - t.short) / t.visits, ok && (o.visits - o.short) / o.visits, ok),
     tile('Used the calendar', pct(count(now, 'calendar-used'), t.visits), share(now, 'calendar-used'), share(old, 'calendar-used'), ok), tile('Continued to booking', pct(count(now, 'continue-booking'), t.visits), share(now, 'continue-booking'), share(old, 'continue-booking'), ok));
+  // both properties next to each other
+  $('side').hidden = !!site;
+  const row = (k) => now.sites.find((x) => x.k === k) || { n:0, calendar:0, booking:0 };
+  $('sidetable').replaceChildren(table(['Property', 'Visits', 'Used the calendar', 'Continued to booking'], Object.keys(SITE).map((k) => { const x = row(k); return [el('button', { onclick:() => choose(k) }, SITE[k][0]), num(x.n), num(x.calendar), num(x.booking)]; })));
   chart();
   // steps
   const steps = [['Visited the site', t.visits], ['Saw the calendar', count(now, 'calendar-seen'), 'calendar-seen'], ['Used the calendar', count(now, 'calendar-used'), 'calendar-used'], ['Continued to booking', count(now, 'continue-booking'), 'continue-booking']];
@@ -220,15 +228,28 @@ async function backup(name, b) {
     // a value starting with = + - @ could run as a formula in Excel, so it gets a leading apostrophe
     const cell = (v) => { let s = v == null ? '' : String(v); if (typeof v === 'string' && /^[=+\-@\t]/.test(s)) s = "'" + s; return /[",\n]/.test(s) ? `"${s.replaceAll('"', '""')}"` : s; };
     do { const r = await api('/api/export?' + new URLSearchParams({ table:name, after })); if (!head && r.rows[0]) { head = Object.keys(r.rows[0]); out.push(head.join(',')); } for (const x of r.rows) out.push(head.map((h) => cell(h === 'ts' || h === 'start' || h === 'last' ? new Date(x[h]).toISOString() : x[h])).join(',')); after = r.next; } while (after !== null);
-    const u = URL.createObjectURL(new Blob(['\ufeff' + out.join('\n')], { type:'text/csv' })); el('a', { href:u, download:`villa-${name}-${today}.csv` }).click(); setTimeout(() => URL.revokeObjectURL(u), 5000); b.textContent = was;
+    const u = URL.createObjectURL(new Blob(['\ufeff' + out.join('\n')], { type:'text/csv' })); el('a', { href:u, download:`statistics-${name}-${today}.csv` }).click(); setTimeout(() => URL.revokeObjectURL(u), 5000); b.textContent = was;
   } catch { b.textContent = 'Did not work, try again'; }
   b.disabled = false;
 }
+/** The buttons at the top: both properties together, or one of them. The choice is remembered on this device. */
+function siteButtons() {
+  $('sites').replaceChildren(...[['', 'Both properties'], ...Object.entries(SITE).map(([k, [n]]) => [k, n])].map(([k, n]) => el('button', { 'aria-pressed':String(k === site), onclick:() => choose(k) }, n)));
+}
+const past = () => api('/api/years' + (site ? '?site=' + site : ''));
+async function choose(k) {
+  site = k; filters = {}; try { localStorage.setItem('site', k); } catch { /* not remembered */ }
+  siteButtons(); $('content').classList.add('busy'); const me = ++run;
+  try { const h = await past(); if (me !== run) return; ({ today, months } = h); yearly(); load(); }
+  catch { if (me === run) { $('problem').textContent = 'The statistics could not be loaded. Please try again in a moment.'; $('problem').hidden = false; $('content').classList.remove('busy'); } }
+}
 async function start() {
   $('app').hidden = false; $('sample').hidden = !B.sample;
-  $('off').href = B.site + '/#stats-off'; $('on').href = B.site + '/#stats-on';
+  try { const k = localStorage.getItem('site'); if (Object.hasOwn(SITE, k)) site = k; } catch { /* start with both */ }
+  siteButtons();
+  $('own').replaceChildren(...Object.values(SITE).map(([n, u]) => el('p', { class:'sub' }, `${n}: `, el('a', { href:u + '/#stats-off', rel:'noopener', target:'_blank' }, "don't count this device"), ' · ', el('a', { href:u + '/#stats-on', rel:'noopener', target:'_blank' }, 'count it again'))));
   $('backup').append(...[['visits', 'Visits'], ['views', 'Pages opened'], ['events', 'Clicks']].map(([k, n]) => el('button', { onclick:(e) => backup(k, e.currentTarget) }, `Download ${n.toLowerCase()}`)));
-  try { ({ today, months } = await api('/api/years')); } catch { $('problem').textContent = 'The statistics could not be loaded. Please reload the page.'; $('problem').hidden = false; return; }
+  try { ({ today, months } = await past()); } catch { $('problem').textContent = 'The statistics could not be loaded. Please reload the page.'; $('problem').hidden = false; return; }
   $('from').value = add(today, -29); $('to').value = today; $('from').max = $('to').max = today;
   $('period').onchange = () => { $('custom').hidden = $('period').value !== 'custom'; load(); };
   for (const i of ['from', 'to', 'compare']) $(i).onchange = load;

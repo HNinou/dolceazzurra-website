@@ -1,7 +1,8 @@
-// Villa statistics: receives visits from the website (/c) and shows them on a private dashboard (/).
+// Visitor statistics: receives visits from our websites (/c) and shows them on a private dashboard (/).
 import DASHBOARD from './dashboard.html';
 import { browser, clean, device, EVENTS, int, isBot, os, pageOf, source } from './classify.js';
 import { stats, years, exportRows } from './queries.js';
+import { SITES, siteOf } from './sites.js';
 
 const enc = new TextEncoder();
 const hex = (buf) => [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('');
@@ -32,7 +33,7 @@ export default {
       if (req.method !== 'GET') return json({ error: 'method' }, 405);
       const q = url.searchParams;
       if (url.pathname === '/api/stats') return json(await stats(env.DB, q));
-      if (url.pathname === '/api/years') return json({ today: dayOf(Date.now(), env.TIME_ZONE), months: await years(env.DB) });
+      if (url.pathname === '/api/years') return json({ today: dayOf(Date.now(), env.TIME_ZONE), months: await years(env.DB, q.get('site')) });
       if (url.pathname === '/api/export') {
         const table = q.get('table');
         const csv = await exportRows(env.DB, table, q.get('after') || '');
@@ -52,12 +53,11 @@ export default {
 
 // ---------- receiving ----------
 async function collect(req, env, ctx) {
-  const site = env.SITE_HOST;
   const origin = req.headers.get('origin') || '';
-  const allowed = origin === `https://${site}` || (env.DEV_ORIGIN && origin === env.DEV_ORIGIN);
-  const done = (status) => reply(null, status, allowed ? { 'access-control-allow-origin': origin, vary: 'origin' } : {});
+  const site = siteOf(origin, env.DEV_ORIGINS);
+  const done = (status) => reply(null, status, site ? { 'access-control-allow-origin': origin, vary: 'origin' } : {});
   if (req.method !== 'POST') return done(405);
-  if (!allowed) return done(403);
+  if (!site) return done(403);
   const raw = await req.text();
   if (raw.length > 2000) return done(413);
   let m; try { m = JSON.parse(raw); } catch { return done(400); }
@@ -67,7 +67,7 @@ async function collect(req, env, ctx) {
 
   if (m.t !== 'v' && m.t !== 'p' && !(m.t === 'e' && EVENTS.includes(m.n))) return done(400);
   // keep going even if the visitor's page closes in the meantime
-  const work = save(m, req, env, ua); ctx.waitUntil(work); await work;
+  const work = save(m, req, env, ua, site); ctx.waitUntil(work); await work;
   return done(204);
 }
 
@@ -80,8 +80,8 @@ async function pageKnown(db, id) {
   return false;
 }
 
-async function save(m, req, env, ua) {
-  if (m.t === 'v') return addView(m, req, env, ua);
+async function save(m, req, env, ua, site) {
+  if (m.t === 'v') return addView(m, req, env, ua, site);
   if (!(await pageKnown(env.DB, m.id))) return;
   if (m.t === 'p') await env.DB.prepare('UPDATE views SET seconds = MAX(COALESCE(seconds, 0), ?), scroll = MAX(COALESCE(scroll, 0), ?) WHERE id = ? AND ts > ?')
     .bind(int(m.s, 0, 3600), int(m.d, 0, 100), m.id, Date.now() - 864e5).run();
@@ -90,19 +90,20 @@ async function save(m, req, env, ua) {
     .bind(Date.now(), m.n, clean(m.v, 80), m.id, Date.now() - 864e5, m.id).run();
 }
 
-async function addView(m, req, env, ua) {
+async function addView(m, req, env, ua, site) {
   const now = Date.now();
   const day = dayOf(now, env.TIME_ZONE);
-  const visitor = await dailyCode(env.DB, day, `${req.headers.get('cf-connecting-ip') || ''}|${ua}`);
-  const { locale, page } = pageOf(m.p);
+  // the site is part of the code, so nobody can be followed from one property's website to the other's
+  const visitor = await dailyCode(env.DB, day, `${site}|${req.headers.get('cf-connecting-ip') || ''}|${ua}`);
+  const { locale, page } = pageOf(m.p, SITES[site]);
   let visit = await env.DB.prepare('SELECT id FROM visits WHERE visitor = ? AND last > ? ORDER BY last DESC LIMIT 1').bind(visitor, now - HALF_HOUR).first('id');
   if (visit) await env.DB.prepare('UPDATE visits SET last = ? WHERE id = ?').bind(now, visit).run();
   else {
     const country = req.cf?.country || req.headers.get('cf-ipcountry') || '';
-    visit = await env.DB.prepare(`INSERT INTO visits (visitor, day, start, last, entry, locale, lang, country, device, browser, os, source, campaign)
-      VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?) RETURNING id`)
-      .bind(visitor, day, now, now, page, locale, clean(m.l, 2).toLowerCase() || '?', /^[A-Z]{2}$/.test(country) ? country : '?',
-        device(ua, Number(m.w) || 0), browser(ua), os(ua), source(m.r, m.us, env.SITE_HOST), clean(m.uc, 60)).first('id');
+    visit = await env.DB.prepare(`INSERT INTO visits (site, visitor, day, start, last, entry, locale, lang, country, device, browser, os, source, campaign)
+      VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?) RETURNING id`)
+      .bind(site, visitor, day, now, now, page, locale, clean(m.l, 2).toLowerCase() || '?', /^[A-Z]{2}$/.test(country) ? country : '?',
+        device(ua, Number(m.w) || 0), browser(ua), os(ua), source(m.r, m.us, SITES[site].host), clean(m.uc, 60)).first('id');
   }
   await env.DB.prepare('INSERT OR IGNORE INTO views (id, visit, day, ts, page, locale) VALUES (?,?,?,?,?,?)').bind(m.id, visit, day, now, page, locale).run();
 }
@@ -158,8 +159,7 @@ async function login(req, env, url) {
 function page(ok, env, err) {
   const nonce = hex(crypto.getRandomValues(new Uint8Array(16)));
   const note = { no: 'That password is not right.', wait: 'Too many tries. Please wait 15 minutes.', setup: 'No password has been set yet.' }[err] || '';
-  const html = DASHBOARD.replaceAll('__NONCE__', nonce).replace('__VIEW__', ok ? 'in' : 'out').replace('__NOTE__', note).replace('__SAMPLE__', env.SAMPLE === '1' ? '1' : '')
-    .replace('__SITE__', `https://${env.SITE_HOST}`);
+  const html = DASHBOARD.replaceAll('__NONCE__', nonce).replace('__VIEW__', ok ? 'in' : 'out').replace('__NOTE__', note).replace('__SAMPLE__', env.SAMPLE === '1' ? '1' : '');
   return reply(html, 200, {
     'content-type': 'text/html; charset=utf-8',
     'content-security-policy': `default-src 'none'; script-src 'nonce-${nonce}'; style-src 'nonce-${nonce}'; connect-src 'self'; img-src data:; form-action 'self'; base-uri 'none'; frame-ancestors 'none'`,

@@ -1,5 +1,4 @@
 // Turns raw request data into the few plain words we keep. Nothing here is stored as received.
-export const PAGES = ['home', 'villa', 'gallery', 'alassio', 'services', 'book', 'legal', 'privacy', '404'];
 export const LOCALES = ['en', 'fr', 'it', 'de', 'nl'];
 export const EVENTS = ['check-dates', 'calendar-seen', 'calendar-used', 'continue-booking', 'whatsapp', 'phone', 'email', 'instagram', 'map', 'photo', 'faq', 'language', 'link'];
 
@@ -40,7 +39,8 @@ const SOURCES = [
   [/(^|\.)instagram\.com$/, 'Instagram'], [/(^|\.)(facebook\.com|fb\.me)$/, 'Facebook'], [/(^|\.)(whatsapp\.com|wa\.me)$/, 'WhatsApp'],
   [/(^|\.)pinterest\.[a-z.]+$/, 'Pinterest'], [/(^|\.)linkedin\.com$|^lnkd\.in$/, 'LinkedIn'], [/(^|\.)(youtube\.com|youtu\.be)$/, 'YouTube'],
   [/(^|\.)(chatgpt|openai)\.com$/, 'ChatGPT'], [/(^|\.)claude\.ai$/, 'Claude'], [/(^|\.)perplexity\.ai$/, 'Perplexity'],
-  [/(^|\.)airbnb\.[a-z.]+$/, 'Airbnb'], [/^book\.dolceazzurra\.com$/, 'Our booking site'], [/(^|\.)archello\.com$/, 'Archello'],
+  [/(^|\.)airbnb\.[a-z.]+$/, 'Airbnb'], [/^book\.(dolceazzurra|lesalpagesdusoleil)\.com$/, 'Our booking site'],
+  [/^(www\.)?dolceazzurra\.com$/, 'Dolce & Azzurra website'], [/^(www\.)?lesalpagesdusoleil\.com$/, 'Les Alpages du Soleil website'], [/(^|\.)archello\.com$/, 'Archello'],
 ];
 const nameHost = (h) => (SOURCES.find(([re]) => re.test(h)) || [])[1];
 
@@ -54,11 +54,11 @@ export function source(referrer, utmSource, siteHost) {
   return nameHost(host) || host.replace(/^www\./, '').slice(0, 60);
 }
 
-/** '/fr/villa/' -> { locale: 'fr', page: 'villa' }. Unknown addresses are grouped under 404. */
-export function pageOf(path) {
+/** '/fr/villa/' -> { locale: 'fr', page: 'villa' }. Unknown addresses are grouped under 404. `site` is an entry of SITES. */
+export function pageOf(path, site) {
   const parts = String(path || '/').split('/').filter(Boolean);
-  const locale = LOCALES.includes(parts[0]) && parts[0] !== 'en' ? parts.shift() : 'en';
-  const page = parts.length === 0 ? 'home' : parts.length === 1 && PAGES.includes(parts[0]) ? parts[0] : '404';
+  const locale = LOCALES.includes(parts[0]) && parts[0] !== site.home ? parts.shift() : site.home;
+  const page = parts.length === 0 ? 'home' : parts.length === 1 && site.pages.includes(parts[0]) ? parts[0] : '404';
   return { locale, page };
 }
 

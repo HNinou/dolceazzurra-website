@@ -1,4 +1,4 @@
 # Copy to .dev.vars to run the dashboard on your own computer. Test values only: the real password is set on Cloudflare.
 PASSWORD=local-test-only
-DEV_ORIGIN=http://localhost:4321
+DEV_ORIGINS="villa=http://localhost:4321 chalet=http://localhost:4322"
 SAMPLE=1

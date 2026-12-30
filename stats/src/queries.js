@@ -1,6 +1,6 @@
 // Everything the dashboard asks for. Values always go in as bound parameters.
 const DAY = /^\d{4}-\d{2}-\d{2}$/;
-const FILTERS = { country: 'v.country', device: 'v.device', source: 'v.source', locale: 'v.locale', campaign: 'v.campaign', browser: 'v.browser', os: 'v.os', entry: 'v.entry' };
+const FILTERS = { site: 'v.site', country: 'v.country', device: 'v.device', source: 'v.source', locale: 'v.locale', campaign: 'v.campaign', browser: 'v.browser', os: 'v.os', entry: 'v.entry' };
 
 function scope(q) {
   const from = q.get('from'), to = q.get('to');
@@ -35,24 +35,31 @@ export async function stats(db, q) {
     all(`SELECT w.name AS name, w.label AS k, COUNT(DISTINCT w.visit) AS n FROM events w ${J} WHERE ${where} AND w.label <> '' GROUP BY 1, 2 ORDER BY n DESC LIMIT 100`),
     by('v.source'), by('v.country'), by('v.locale'), by('v.device'), by('v.browser'), by('v.os'), by('v.entry'),
     all(`SELECT v.campaign AS k, COUNT(*) AS n FROM visits v WHERE ${where} AND v.campaign <> '' GROUP BY 1 ORDER BY n DESC LIMIT 60`),
+    // the properties next to each other
+    all(`SELECT k, COUNT(*) AS n, SUM(c) AS calendar, SUM(b) AS booking FROM (SELECT v.site AS k,
+             EXISTS (SELECT 1 FROM events x WHERE x.visit = v.id AND x.name = 'calendar-used') AS c,
+             EXISTS (SELECT 1 FROM events x WHERE x.visit = v.id AND x.name = 'continue-booking') AS b
+           FROM visits v WHERE ${where}) GROUP BY 1`),
   ]);
-  const [total, days, pages, times, actions, details, sources, countries, locales, devices, browsers, systems, entries, campaigns] = r.map((x) => x.results);
+  const [total, days, pages, times, actions, details, sources, countries, locales, devices, browsers, systems, entries, campaigns, sites] = r.map((x) => x.results);
   const t = Object.fromEntries(times.map((x) => [x.k, x.seconds]));
-  return { total: total[0], days, pages: pages.map((p) => ({ ...p, seconds: t[p.k] ?? null })), actions, details, sources, countries, locales, devices, browsers, systems, entries, campaigns };
+  return { total: total[0], days, pages: pages.map((p) => ({ ...p, seconds: t[p.k] ?? null })), actions, details, sources, countries, locales, devices, browsers, systems, entries, campaigns, sites };
 }
 
-/** Visits and booking clicks per month, for the year-by-year table. */
-export async function years(db) {
+/** Visits and booking clicks per month, for the year-by-year table. `site` empty = all properties. */
+export async function years(db, site) {
+  const only = site ? 'WHERE v.site = ?' : '', args = site ? [site] : [];
   const [v, e] = await db.batch([
-    db.prepare('SELECT substr(day, 1, 7) AS m, COUNT(*) AS visits FROM visits GROUP BY 1 ORDER BY 1'),
-    db.prepare("SELECT substr(day, 1, 7) AS m, COUNT(DISTINCT CASE WHEN name = 'continue-booking' THEN visit END) AS bookings, COUNT(DISTINCT CASE WHEN name IN ('whatsapp','phone','email') THEN visit END) AS contacts FROM events GROUP BY 1"),
+    db.prepare(`SELECT substr(v.day, 1, 7) AS m, COUNT(*) AS visits FROM visits v ${only} GROUP BY 1 ORDER BY 1`).bind(...args),
+    db.prepare(`SELECT substr(w.day, 1, 7) AS m, COUNT(DISTINCT CASE WHEN w.name = 'continue-booking' THEN w.visit END) AS bookings, COUNT(DISTINCT CASE WHEN w.name IN ('whatsapp','phone','email') THEN w.visit END) AS contacts
+      FROM events w ${site ? 'JOIN visits v ON v.id = w.visit' : ''} ${only} GROUP BY 1`).bind(...args),
   ]);
   const by = Object.fromEntries(e.results.map((x) => [x.m, x]));
   return v.results.map((x) => ({ m: x.m, visits: x.visits, bookings: by[x.m]?.bookings || 0, contacts: by[x.m]?.contacts || 0 }));
 }
 
 const TABLES = {
-  visits: ['id', 'id, day, start, last, entry, locale, lang, country, device, browser, os, source, campaign'],
+  visits: ['id', 'id, site, day, start, last, entry, locale, lang, country, device, browser, os, source, campaign'],
   views: ['id', 'id, visit, day, ts, page, locale, seconds, scroll'],
   events: ['id', 'id, visit, day, ts, page, name, label'],
 };
