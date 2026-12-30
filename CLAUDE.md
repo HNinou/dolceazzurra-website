@@ -43,7 +43,7 @@ Never claim a step is done without running its check and reading the output.
 3. **One booking path: Hostaway.** Every page has a visible "Check dates" button (`data-cta="book"`) leading to the Book page with the Hostaway calendar widget.
 4. **The CIN `IT009001B4PNT36KBS` is visible on every page** (footer). Italian law.
 5. **Photo rights:** only photos with `rights: owner` (or `licensed`) in `content/photos.yaml` may be copied into `src/`. The 18 Alassio photos are `unconfirmed`: do not use them. Use villa photos for the Alassio page until the owner confirms.
-6. **No third-party requests** except the Hostaway widget (`d2q3n06xhbi0am.cloudfront.net`, `book.dolceazzurra.com`, i.e. the host of `villa.yaml` → `booking.base_url`). No Google Fonts, no Google Maps embeds, no analytics, no cookie banners, no tracking pixels. Fonts are self-hosted. Map = a plain "Open in Google Maps" link.
+6. **No third-party requests** except the Hostaway widget (`d2q3n06xhbi0am.cloudfront.net`, `book.dolceazzurra.com`, i.e. the host of `villa.yaml` → `booking.base_url`) and our own cookie-free visit counter (`villa-stats.villa-stats.workers.dev`, code in `stats/`, approved by the owner 2026-12-30). No Google Fonts, no Google Maps embeds, no other analytics, no cookie banners, no tracking pixels. Fonts are self-hosted. Map = a plain "Open in Google Maps" link.
 7. **No hidden text, no keyword lists, no `meta keywords`.** The old site had these. They are SEO spam.
 8. **Draft locales (`de`, `nl`) are not built** until `villa.yaml` marks them `live`. Do not link them anywhere.
 9. **The repo is public.** Never commit secrets, API keys, guest data, or anything the owner hasn't already published.
@@ -230,7 +230,7 @@ Content outlines and draft English headlines are in `content/copy-brief.md`. Str
 - **Services:** one card per `villa.yaml` → `services`, each ending with an "Ask us" mailto link (prefilled subject). Note: "Paid separately, arranged on request."
 - **Book:** `BookingWidget` (one per page), "From €700 a night for up to 8 guests, plus a €440 final cleaning fee per stay", minimum-stay rules (only non-`proposed` values; if all proposed, say "Minimum stay varies by season, see the calendar"), included list, check-in 16:00 / check-out 10:00, house rules, FAQ, deposit/cancellation **only if not TODO_OWNER**, CIN.
 - **Legal:** company, VAT, address, CIN, contact, architect credit, photo credits.
-- **Privacy:** GDPR notice: no cookies or analytics on this site; booking is processed by Hostaway (link their privacy policy) when the guest uses the widget; contact for data requests. Keep it short and factual. Mark `reviewed: false`; the owner must check it.
+- **Privacy:** GDPR notice: no cookies on this site; visits counted by our own tool, with an opt-out link; booking is processed by Hostaway (link their privacy policy) when the guest uses the widget; contact for data requests. Keep it short and factual. Mark `reviewed: false`; the owner must check it.
 
 ---
 

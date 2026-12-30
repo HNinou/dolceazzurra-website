@@ -1,0 +1,18 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "villa-stats",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-12-01",
+  // Just after midnight in Italy (summer and winter time): throw away yesterday's random key, so visitor codes can never be traced back.
+  "triggers": { "crons": ["15 22 * * *", "15 23 * * *"] },
+  "vars": {
+    "SITE_HOST": "www.dolceazzurra.com",
+    "TIME_ZONE": "Europe/Rome"
+  },
+  "d1_databases": [
+    // Stored in the EU. The database_id is not a secret.
+    { "binding": "DB", "database_name": "villa-stats", "database_id": "774b8521-55e6-40ad-bf35-af6ab48590a7", "migrations_dir": "migrations" }
+  ],
+  "workers_dev": true,
+  "preview_urls": false
+}

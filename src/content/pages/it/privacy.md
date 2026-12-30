@@ -1,6 +1,6 @@
 ---
 title: "Privacy · Villa Dolce & Azzurra, Alassio"
-description: "Come Villa Dolce & Azzurra tratta i vostri dati: nessun cookie né strumento di analisi su questo sito; le prenotazioni sono gestite da Hostaway."
+description: "Come Villa Dolce & Azzurra tratta i vostri dati: nessun cookie su questo sito; le prenotazioni sono gestite da Hostaway."
 reviewed: false
 kicker: "Privacy"
 heading: "Informativa sulla privacy"
@@ -12,7 +12,9 @@ Il titolare del trattamento è la società indicata nelle [note legali](../legal
 
 ## Questo sito
 
-Questo sito non usa cookie né strumenti di analisi, pubblicità o tracciamento. Font e immagini sono serviti dal nostro sito.
+Questo sito non usa cookie e non mostra pubblicità. Font e immagini sono serviti dal nostro sito.
+
+Per migliorare il sito, che è un nostro legittimo interesse, contiamo le visite: pagine viste e per quanto tempo, clic, sito di provenienza, paese, lingua e tipo di dispositivo. Il vostro indirizzo IP serve solo a riconoscere una stessa visita e non viene mai memorizzato. Queste statistiche non permettono di identificarvi. Sono conservate senza limiti di tempo nell'UE dal nostro fornitore Cloudflare. Potete [rifiutare il conteggio qui](../#stats-off).
 
 Come ogni server web, il nostro hosting (GitHub Pages) registra dati tecnici, come il vostro indirizzo IP, quando aprite una pagina, per fornire il sito e mantenerlo sicuro.
 

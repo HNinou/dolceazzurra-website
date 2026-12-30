@@ -1,0 +1,10 @@
+---
+// Our own cookie-free visit counter. Rendered only when src/lib/stats.ts has an address.
+import { statsUrl } from '../lib/stats';
+import { booking } from '../lib/villa';
+---
+<script type="application/json" id="stats-config" set:html={JSON.stringify({ url: statsUrl, book: new URL(booking.base_url).host }).replace(/</g, '\\u003c')} />
+<script>
+  import { startStats } from '../scripts/stats';
+  startStats();
+</script>

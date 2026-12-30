@@ -1,0 +1,86 @@
+// Starts the service on this computer with an empty database and checks everything it does.
+import { spawn, execFileSync } from 'node:child_process';
+import { mkdtempSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
+import assert from 'node:assert/strict';
+import * as C from '../src/classify.js';
+
+const dir = mkdtempSync(path.join(tmpdir(), 'villa-stats-')), PORT = 8791, U = `http://localhost:${PORT}`, SITE = 'https://www.dolceazzurra.com';
+const wr = path.resolve('node_modules/.bin/wrangler');
+const PHONE = 'Mozilla/5.0 (iPhone; CPU iPhone OS 19_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/19.0 Mobile/15E148 Safari/604.1';
+const MAC = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36';
+let n = 0; const ok = (name, a, b) => { assert.deepEqual(a, b, name); n++; console.log('  ok', name); };
+const sql = (q) => JSON.parse(execFileSync(wr, ['d1', 'execute', 'villa-stats', '--local', '--persist-to', dir, '--json', '--command', q], { encoding: 'utf8' }))[0].results;
+
+ok('Google', C.source('https://www.google.it/', '', 'www.dolceazzurra.com'), 'Google');
+ok('fake google is not Google', C.source('https://notgoogle.com/', '', 'www.dolceazzurra.com'), 'notgoogle.com');
+ok('Instagram', C.source('https://l.instagram.com/?u=x', '', 'www.dolceazzurra.com'), 'Instagram');
+ok('own site is Direct', C.source(SITE + '/villa/', '', 'www.dolceazzurra.com'), 'Direct');
+ok('utm wins', C.source('https://x.com', 'Instagram', 'www.dolceazzurra.com'), 'Instagram');
+ok('newsletter', C.source('', 'Newsletter', 'www.dolceazzurra.com'), 'newsletter');
+ok('page fr', C.pageOf('/fr/villa/'), { locale: 'fr', page: 'villa' });
+ok('page home', C.pageOf('/'), { locale: 'en', page: 'home' });
+ok('page unknown', C.pageOf('/wp-admin/x'), { locale: 'en', page: '404' });
+ok('iPad posing as Mac', C.device(MAC, -1024), 'Tablet');
+ok('bot', [C.isBot('Mozilla/5.0 (compatible; Googlebot/2.1)'), C.isBot(MAC), C.isBot('')], [true, false, true]);
+
+execFileSync(wr, ['d1', 'migrations', 'apply', 'villa-stats', '--local', '--persist-to', dir], { stdio: 'ignore', env: { ...process.env, CI: '1' } });
+const srv = spawn(wr, ['dev', '--port', PORT, '--persist-to', dir, '--test-scheduled', '--var', 'PASSWORD:test-password-1', '--var', 'SAMPLE:'], { stdio: ['ignore', 'pipe', 'pipe'], detached: true });
+let log = ''; srv.stdout.on('data', (d) => log += d); srv.stderr.on('data', (d) => log += d);
+const send = (o, h = {}) => fetch(U + '/c', { method: 'POST', body: typeof o === 'string' ? o : JSON.stringify(o), headers: { origin: SITE, 'user-agent': PHONE, 'cf-connecting-ip': '1.2.3.4', ...h } }).then((r) => r.status);
+const id = (c) => c.repeat(24);
+try {
+  for (let i = 0; ; i++) { try { await fetch(U + '/robots.txt'); break; } catch { if (i > 60) throw new Error('did not start\n' + log); await new Promise((r) => setTimeout(r, 500)); } }
+
+  ok('view accepted', await send({ t: 'v', id: id('a'), p: '/fr/', r: 'https://www.google.fr/', l: 'fr-FR', w: 390 }), 204);
+  ok('second page', await send({ t: 'v', id: id('b'), p: '/fr/book/', r: SITE + '/fr/', l: 'fr-FR', w: 390 }), 204);
+  ok('other device', await send({ t: 'v', id: id('c'), p: '/', r: '', l: 'de-DE', w: 1440 }, { 'user-agent': MAC }), 204);
+  ok('time', await send({ t: 'p', id: id('a'), s: 40, d: 80 }), 204);
+  await send({ t: 'p', id: id('a'), s: 25, d: 50 });
+  await send({ t: 'p', id: id('b'), s: 999999, d: 900 });
+  await send({ t: 'e', id: id('b'), n: 'continue-booking' }); await send({ t: 'e', id: id('b'), n: 'continue-booking' });
+  await send({ t: 'e', id: id('a'), n: 'faq', v: "x'); DROP TABLE visits;--" });
+  await send({ t: 'e', id: id('z'), n: 'whatsapp' });
+  ok('unknown action refused', await send({ t: 'e', id: id('a'), n: 'hack' }), 400);
+  ok('other website refused', await send({ t: 'v', id: id('d'), p: '/' }, { origin: 'https://evil.example' }), 403);
+  ok('no origin refused', await send({ t: 'v', id: id('d'), p: '/' }, { origin: '' }), 403);
+  ok('junk refused', [await send('{'), await send('null'), await send({ t: 'v', id: 'x' }), await send('x'.repeat(3000))], [400, 400, 400, 413]);
+  ok('bot ignored', await send({ t: 'v', id: id('e'), p: '/' }, { 'user-agent': 'Mozilla/5.0 (compatible; bingbot/2.0; +http://www.bing.com)' }), 204);
+  ok('many clicks capped', await (async () => { for (let i = 0; i < 50; i++) await send({ t: 'e', id: id('c'), n: 'photo', v: 'p' + i }); return 1; })(), 1);
+
+  for (const p of ['/api/stats?from=2026-01-01&to=2030-01-01', '/api/years', '/api/export?table=visits']) ok('locked ' + p.slice(0, 11), (await fetch(U + p)).status, 401);
+  ok('login page shows no data view', (await (await fetch(U)).text()).includes('data-view="out"'), true);
+  const login = (pw, h = {}) => fetch(U + '/login', { method: 'POST', redirect: 'manual', body: new URLSearchParams({ password: pw }), headers: h });
+  ok('wrong password', (await login('nope')).headers.get('location'), '/?e=no');
+  ok('login from another site', (await login('test-password-1', { origin: 'https://evil.example' })).headers.get('location'), '/?e=no');
+  const good = await login('test-password-1'), cookie = good.headers.get('set-cookie').split(';')[0];
+  ok('cookie is protected', /HttpOnly; SameSite=Strict/.test(good.headers.get('set-cookie')), true);
+  // with 'no-referrer' browsers send "Origin: null" and nobody can sign in
+  ok('sign-in form keeps its origin', good.headers.get('referrer-policy'), 'same-origin');
+  ok('forged cookie', (await fetch(U + '/api/years', { headers: { cookie: 'stats=9999999999999.' + '0'.repeat(64) } })).status, 401);
+  const get = (p) => fetch(U + p, { headers: { cookie } }).then((r) => r.json());
+  const R = 'from=2026-01-01&to=2099-01-01';
+  const s = await get('/api/stats?' + R);
+  ok('totals', s.total, { visits: 2, visitors: 2, views: 3, seconds: 3640, short: 0 });
+  ok('time keeps the highest, capped', [s.pages.find((p) => p.k === 'book').seconds, s.pages.find((p) => p.k === 'home').seconds], [3600, 40]);
+  ok('sources', s.sources, [{ k: 'Direct', n: 1 }, { k: 'Google', n: 1 }]);
+  ok('devices', s.devices.map((d) => d.k).sort(), ['Computer', 'Phone']);
+  ok('booking counted once', s.actions.find((a) => a.k === 'continue-booking').n, 1);
+  ok('click from unknown page dropped', s.actions.some((a) => a.k === 'whatsapp'), false);
+  ok('SQL text stays text', s.details.find((d) => d.name === 'faq').k, "x'); DROP TABLE visits;--");
+  ok('filter', (await get(`/api/stats?${R}&source=Google&action=continue-booking&page=book`)).total.visits, 1);
+  ok('filter none', (await get(`/api/stats?${R}&country=XX`)).total.visits, 0);
+  ok('export has no visitor code', Object.keys((await get('/api/export?table=visits')).rows[0]).includes('visitor'), false);
+  ok('export wrong table', (await fetch(U + '/api/export?table=salts', { headers: { cookie } })).status, 400);
+  ok('years', (await get('/api/years')).months.map((m) => [m.visits, m.bookings]), [[2, 1]]);
+  ok('CSP', /default-src 'none'/.test((await fetch(U)).headers.get('content-security-policy')), true);
+  await fetch(U + '/__scheduled'); // must leave today's key alone
+  for (let i = 0; i < 10; i++) await login('bad');
+  ok('locked after 10 wrong tries, even with the right password', (await login('test-password-1')).headers.get('location'), '/?e=wait');
+  ok('photo clicks capped at 40 per page', sql("SELECT COUNT(*) AS n FROM events WHERE name = 'photo'")[0].n, 40);
+  ok('today\'s key kept', sql('SELECT COUNT(*) AS n FROM salts')[0].n, 1);
+  ok('no IP address or browser text stored', JSON.stringify([sql('SELECT * FROM visits'), sql('SELECT * FROM views'), sql('SELECT * FROM events')]).match(/1\.2\.3\.4|Mozilla/), null);
+  console.log(`\n${n} checks passed`);
+} catch (e) { console.error(e.message, '\n', log.slice(-1500)); process.exitCode = 1; }
+finally { try { process.kill(-srv.pid); } catch {} setTimeout(() => { rmSync(dir, { recursive: true, force: true }); process.exit(); }, 500); }

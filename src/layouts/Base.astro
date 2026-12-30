@@ -7,6 +7,8 @@ import interUrl from '@fontsource-variable/inter/files/inter-latin-wght-normal.w
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import StickyCta from '../components/StickyCta.astro';
+import Stats from '../components/Stats.astro';
+import { statsUrl } from '../lib/stats';
 import { defaultLocale, liveCodes, lp, ogLocale, t } from '../lib/i18n';
 import { domain, house } from '../lib/villa';
 
@@ -64,6 +66,7 @@ const ogImage = `${domain}/og/${locale}.jpg`;
     </main>
     <Footer locale={locale} />
     {sticky && <StickyCta locale={locale} />}
+    {statsUrl && <Stats />}
     <script>
       const els = document.querySelectorAll('.reveal');
       if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
