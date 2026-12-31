@@ -77,8 +77,8 @@ const fillOf = (cells: { p: { src: { width: number; height: number } } }[][], i:
   .group + .group { margin-top: var(--space-5); }
   .gh { margin: 0 0 var(--space-3); }
   .gh .kicker { margin: 0; }
-  .grid { list-style: none; margin: 0; padding: 0; display: grid; gap: .6rem; grid-template-columns: 1fr; grid-auto-flow: dense; }
-  @media (min-width: 36rem) { .grid { grid-template-columns: repeat(2, 1fr); } }
+  .grid { list-style: none; margin: 0; padding: 0; display: grid; gap: .6rem; grid-template-columns: minmax(0, 1fr); grid-auto-flow: dense; }
+  @media (min-width: 36rem) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (min-width: 60rem) {
     .grid { grid-template-columns: repeat(var(--cols, 3), 1fr); gap: .9rem; }
     /* 3-column groups run on a 6-track grid so a short last row can be shared by wider tiles. */

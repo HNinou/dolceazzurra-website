@@ -141,7 +141,7 @@ const redirectable = JSON.stringify(liveCodes.filter((x) => x !== 'en'));
   @media (min-width: 60rem) { .hosts { grid-template-columns: 14rem 1fr; padding-top: 4.2rem; } }
   .hosts h3 { font-size: var(--step-2); }
   .hosts p { color: var(--c-ink-soft); }
-  .booking-band { display: grid; background: var(--c-surface); }
+  .booking-band { display: grid; grid-template-columns: minmax(0, 1fr); background: var(--c-surface); }
   .bb-photo :global(img) { width: 100%; height: 60svh; object-fit: cover; }
   /* Phones already see photo 04 in the hero, so the booking band uses another portrait photo there. */
   .bb-photo :global(.bb-wide) { display: none; }
@@ -155,6 +155,7 @@ const redirectable = JSON.stringify(liveCodes.filter((x) => x !== 'en'));
   }
   .bb-body { border-top: 4px solid var(--c-dusk); }
   @media (min-width: 60rem) { .bb-body { border-top: 0; border-left: 4px solid var(--c-dusk); } }
+  @media (max-width: 22.4rem) { .bb-body :global(.booking-widget) { margin-inline: -.625rem; } } /* the calendar needs 308px */
   .bb-body .lead { margin-bottom: .4rem; }
   .included-line { color: var(--c-ink-soft); margin-bottom: var(--space-3); }
   .inc-h { margin-top: var(--space-4); font-size: var(--step-0); font-family: var(--font-text); font-weight: 500; }

@@ -82,9 +82,12 @@ const nav = ['villa', 'gallery', 'alassio', 'services'];
   .tools :global(.langs), .head-cta { display: none; }
   .menu-btn { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin-right: -10px; background: none; border: 0; color: inherit; cursor: pointer; }
   @media (min-width: 60rem) {
-    .nav { display: block; }
     .tools :global(.langs) { display: flex; }
-    .head-cta { display: inline-flex; }
+    .head-cta { display: inline-flex; white-space: nowrap; }
+  }
+  /* The page links only fit on one line from here; tablets held sideways keep the menu button. */
+  @media (min-width: 68rem) {
+    .nav { display: block; white-space: nowrap; }
     .menu-btn { display: none; }
   }
   .mobile-menu { inset: 0; width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; padding: 0; border: 0; background: var(--c-bg); color: var(--c-ink); }
