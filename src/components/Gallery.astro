@@ -51,7 +51,7 @@ const fillOf = (cells: { p: { src: { width: number; height: number } } }[][], i:
 ---
 <div class="gallery" data-gallery>
   {sections.filter((s) => s.items.length).map((s) => ({ ...s, cells: tallFirst(cellsOf(s.items)) })).map((s) => (
-    <section class="group" aria-labelledby={`g-${s.g}`}>
+    <section class="group" data-part={String(s.g).toLowerCase()} aria-labelledby={`g-${s.g}`}>
       <h2 id={`g-${s.g}`} class="gh"><span class="kicker">{t(locale, `gallery.groups.${s.g}`)}</span></h2>
       <ul class:list={['grid', { six: colsFor(s.cells) === 3 }]} style={`--cols:${colsFor(s.cells)}`}>
         {s.cells.map((cell, i) => (

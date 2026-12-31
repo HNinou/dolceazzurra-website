@@ -1,7 +1,7 @@
 // Visitor statistics: receives visits from our websites (/c) and shows them on a private dashboard (/).
 import DASHBOARD from './dashboard.html';
-import { browser, clean, device, EVENTS, int, isBot, os, pageOf, source } from './classify.js';
-import { stats, years, exportRows } from './queries.js';
+import { browser, clean, device, EVENTS, int, isBot, os, pageOf, partsOf, source } from './classify.js';
+import { stats, years, exportRows, listNotes, addNote, removeNote } from './queries.js';
 import { SITES, siteOf } from './sites.js';
 
 const enc = new TextEncoder();
@@ -30,10 +30,12 @@ export default {
       const ok = await signedIn(req, env);
       if (url.pathname === '/') return page(ok, env, url.searchParams.get('e'));
       if (!ok) return json({ error: 'signed out' }, 401);
+      if (url.pathname === '/api/notes' && req.method === 'POST') return await changeNotes(req, env, url);
       if (req.method !== 'GET') return json({ error: 'method' }, 405);
       const q = url.searchParams;
       if (url.pathname === '/api/stats') return json(await stats(env.DB, q));
-      if (url.pathname === '/api/years') return json({ today: dayOf(Date.now(), env.TIME_ZONE), months: await years(env.DB, q.get('site')) });
+      if (url.pathname === '/api/years') return json({ today: dayOf(Date.now(), env.TIME_ZONE), ...(await years(env.DB, q.get('site'))) });
+      if (url.pathname === '/api/notes') return json(await listNotes(env.DB));
       if (url.pathname === '/api/export') {
         const table = q.get('table');
         const csv = await exportRows(env.DB, table, q.get('after') || '');
@@ -83,11 +85,17 @@ async function pageKnown(db, id) {
 async function save(m, req, env, ua, site) {
   if (m.t === 'v') return addView(m, req, env, ua, site);
   if (!(await pageKnown(env.DB, m.id))) return;
-  if (m.t === 'p') await env.DB.prepare('UPDATE views SET seconds = MAX(COALESCE(seconds, 0), ?), scroll = MAX(COALESCE(scroll, 0), ?) WHERE id = ? AND ts > ?')
-    .bind(int(m.s, 0, 3600), int(m.d, 0, 100), m.id, Date.now() - 864e5).run();
+  const since = Date.now() - 864e5;
+  if (m.t === 'p') await env.DB.batch([
+    env.DB.prepare('UPDATE views SET seconds = MAX(COALESCE(seconds, 0), ?), scroll = MAX(COALESCE(scroll, 0), ?) WHERE id = ? AND ts > ?')
+      .bind(int(m.s, 0, 3600), int(m.d, 0, 100), m.id, since),
+    ...partsOf(m.b).map(([part, pos, s]) => env.DB.prepare(`INSERT INTO sections (view, visit, day, page, part, pos, seconds)
+      SELECT id, visit, day, page, ?, ?, ? FROM views WHERE id = ? AND ts > ? AND (SELECT COUNT(*) FROM sections WHERE view = ? AND part <> ?) < 30
+      ON CONFLICT (view, part) DO UPDATE SET seconds = MAX(seconds, excluded.seconds)`).bind(part, pos, s, m.id, since, m.id, part)),
+  ]);
   else await env.DB.prepare(`INSERT OR IGNORE INTO events (view, visit, day, ts, page, name, label)
       SELECT id, visit, day, ?, page, ?, ? FROM views WHERE id = ? AND ts > ? AND (SELECT COUNT(*) FROM events WHERE view = ?) < 40`)
-    .bind(Date.now(), m.n, clean(m.v, 80), m.id, Date.now() - 864e5, m.id).run();
+    .bind(Date.now(), m.n, m.n === 'inside' ? `${clean(m.v, 40)}|${pageOf(m.to, SITES[site]).page}` : clean(m.v, 80), m.id, since, m.id).run();
 }
 
 async function addView(m, req, env, ua, site) {
@@ -120,6 +128,20 @@ async function dailyCode(db, day, what) {
   }
   const key = await crypto.subtle.importKey('raw', enc.encode(salt), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
   return hex(await crypto.subtle.sign('HMAC', key, enc.encode(what))).slice(0, 20);
+}
+
+// ---------- the owner's log of changes ----------
+async function changeNotes(req, env, url) {
+  if (req.headers.get('origin') !== url.origin) return json({ error: 'origin' }, 403);
+  const raw = await req.text();
+  let m; try { m = raw.length < 2000 && JSON.parse(raw); } catch { /* refused below */ }
+  if (Number.isInteger(m?.remove)) await removeNote(env.DB, m.remove);
+  else {
+    const text = clean(m?.text, 200), day = String(m?.day || ''), real = /^\d{4}-\d{2}-\d{2}$/.test(day) && !Number.isNaN(Date.parse(day)) && new Date(day).toISOString().startsWith(day);
+    if (!text || !real || day > dayOf(Date.now(), env.TIME_ZONE) || !(m.site === '' || Object.hasOwn(SITES, m.site))) return json({ error: 'note' }, 400);
+    await addNote(env.DB, day, m.site, text);
+  }
+  return json(await listNotes(env.DB));
 }
 
 // ---------- signing in ----------

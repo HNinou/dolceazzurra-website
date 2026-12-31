@@ -14,14 +14,14 @@ const space = (id: string) => tf(locale, house.spaces.find((s: any) => s.id === 
 const outdoorIds = ['patio', 'pool', 'games', 'roof-terrace', 'outdoor-shower'];
 ---
 <Base locale={locale} slug="villa" title={fill(c.title)} description={fill(c.description)}>
-  <header class="page-head wrap">
+  <header class="page-head wrap" data-part="top">
     <span class="kicker">{c.hero.kicker}</span>
     <h1>{c.hero.title}</h1>
     <p class="lead measure">{fill(c.hero.sub)}</p>
   </header>
   <Figure id="08" locale={locale} class="bleed pano" sizes="100vw" widths={[640, 960, 1280, 1920]} eager position="50% 100%" />
 
-  <section class="section" aria-labelledby="arch-h">
+  <section class="section" aria-labelledby="arch-h" data-part="architecture">
     <div class="wrap split">
       <div class="reveal">
         <span class="kicker">{c.architecture.kicker}</span>
@@ -40,7 +40,7 @@ const outdoorIds = ['patio', 'pool', 'games', 'roof-terrace', 'outdoor-shower'];
     </div>
   </section>
 
-  <section class="section band" aria-labelledby="suites-h">
+  <section class="section band" aria-labelledby="suites-h" data-part="suites">
     <div class="wrap split">
       <Figure id="22" locale={locale} ratio="4 / 3" class="reveal" />
       <div class="reveal">
@@ -61,7 +61,7 @@ const outdoorIds = ['patio', 'pool', 'games', 'roof-terrace', 'outdoor-shower'];
     </div>
   </section>
 
-  <section class="section" aria-labelledby="plan-h">
+  <section class="section" aria-labelledby="plan-h" data-part="plan">
     <div class="wrap">
       <div class="measure reveal">
         <span class="kicker">{t(locale, 'plan.kicker')}</span>
@@ -72,7 +72,7 @@ const outdoorIds = ['patio', 'pool', 'games', 'roof-terrace', 'outdoor-shower'];
     </div>
   </section>
 
-  <section class="section" aria-labelledby="living-h">
+  <section class="section" aria-labelledby="living-h" data-part="living">
     <div class="wrap">
       <div class="measure reveal">
         <span class="kicker">{c.living.kicker}</span>
@@ -88,7 +88,7 @@ const outdoorIds = ['patio', 'pool', 'games', 'roof-terrace', 'outdoor-shower'];
   </section>
 
   <div class="wrap"><Figure id="66" locale={locale} sizes="(min-width: 80rem) 76rem, 100vw" widths={[640, 960, 1280, 2000]} class="reveal" /></div>
-  <section class="section" aria-labelledby="out-h">
+  <section class="section" aria-labelledby="out-h" data-part="outdoors">
     <div class="wrap split top">
       <div class="reveal">
         <span class="kicker">{c.outdoors.kicker}</span>
@@ -100,7 +100,7 @@ const outdoorIds = ['patio', 'pool', 'games', 'roof-terrace', 'outdoor-shower'];
     </div>
   </section>
 
-  <section class="section band moments" aria-labelledby="moments-h">
+  <section class="section band moments" aria-labelledby="moments-h" data-part="moments">
     <div class="wrap">
       <div class="reveal head">
         <span class="kicker">{c.moments.kicker}</span>
@@ -119,7 +119,7 @@ const outdoorIds = ['patio', 'pool', 'games', 'roof-terrace', 'outdoor-shower'];
     </div>
   </section>
 
-  <section class="section" aria-labelledby="sus-h">
+  <section class="section" aria-labelledby="sus-h" data-part="sustainability">
     <div class="wrap split top">
       <div class="reveal">
         <span class="kicker">{c.sustainability.kicker}</span>
@@ -132,7 +132,7 @@ const outdoorIds = ['patio', 'pool', 'games', 'roof-terrace', 'outdoor-shower'];
     </div>
   </section>
 
-  <section class="section band" aria-labelledby="am-h">
+  <section class="section band" aria-labelledby="am-h" data-part="amenities">
     <div class="wrap">
       <div class="reveal">
         <span class="kicker">{c.amenities.kicker}</span>
@@ -149,7 +149,7 @@ const outdoorIds = ['patio', 'pool', 'games', 'roof-terrace', 'outdoor-shower'];
     </div>
   </section>
 
-  <section class="section who" aria-labelledby="who-h">
+  <section class="section who" aria-labelledby="who-h" data-part="who">
     <div class="wrap">
       <div class="reveal head">
         <span class="kicker">{c.who.kicker}</span>
@@ -163,7 +163,7 @@ const outdoorIds = ['patio', 'pool', 'games', 'roof-terrace', 'outdoor-shower'];
     </div>
   </section>
 
-  <section class="section" aria-labelledby="hosts-h">
+  <section class="section" aria-labelledby="hosts-h" data-part="hosts">
     <div class="wrap split top hosts">
       <Figure id="59" locale={locale} ratio="4 / 5" sizes="(min-width: 60rem) 34rem, 100vw" widths={[480, 743]} class="reveal" />
       <div class="reveal">
@@ -175,7 +175,7 @@ const outdoorIds = ['patio', 'pool', 'games', 'roof-terrace', 'outdoor-shower'];
     </div>
   </section>
 
-  <section class="section band cta" aria-labelledby="cta-h">
+  <section class="section band cta" aria-labelledby="cta-h" data-part="invite">
     <div class="wrap">
       <h2 id="cta-h">{t(locale, 'cta.invite')}</h2>
       <p class="lead">{fill(t(locale, 'cta.inviteLine'))}</p>

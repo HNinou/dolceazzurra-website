@@ -14,14 +14,14 @@ const verifiedRestaurants = location.restaurants.filter((r: any) => r.verified =
 const photoFor: Record<string, string> = { beaches: '16', gallinara: '03', walks: '10', daytrips: '56' };
 ---
 <Base locale={locale} slug="alassio" title={fill(c.title)} description={fill(c.description)}>
-  <header class="page-head wrap">
+  <header class="page-head wrap" data-part="top">
     <span class="kicker">{c.hero.kicker}</span>
     <h1>{c.hero.title}</h1>
     <p class="lead measure">{c.hero.sub}</p>
   </header>
   <Figure id="51" locale={locale} class="bleed" sizes="100vw" widths={[640, 960, 1280, 1920]} eager position="50% 60%" />
 
-  <section class="section" aria-labelledby="hl-h">
+  <section class="section" aria-labelledby="hl-h" data-part="highlights">
     <div class="wrap split top">
       <h2 id="hl-h" class="reveal">{c.areaHeading}</h2>
       <ul class="list-clean reveal">{location.highlights.map((h: string) => <li>{tf(locale, h)}</li>)}</ul>
@@ -29,7 +29,7 @@ const photoFor: Record<string, string> = { beaches: '16', gallinara: '03', walks
   </section>
 
   {c.sections.map((s: any, i: number) => (
-    <section class:list={['section', { band: i % 2 === 0 }]} aria-labelledby={`${s.id}-h`}>
+    <section class:list={['section', { band: i % 2 === 0 }]} aria-labelledby={`${s.id}-h`} data-part={s.id}>
       <div class:list={['wrap', photoFor[s.id] ? 'split' : 'measure-wrap', { reverse: i % 4 === 2 }]}>
         <div class="reveal">
           <h2 id={`${s.id}-h`} class="h-sm">{s.title}</h2>
@@ -41,7 +41,7 @@ const photoFor: Record<string, string> = { beaches: '16', gallinara: '03', walks
     </section>
   ))}
 
-  <section class="section" aria-labelledby="eat-h">
+  <section class="section" aria-labelledby="eat-h" data-part="restaurants">
     <div class="wrap measure-wrap reveal">
       <h2 id="eat-h" class="h-sm">{c.restaurants.title}</h2>
       {verifiedRestaurants.length > 0 && (
@@ -52,7 +52,7 @@ const photoFor: Record<string, string> = { beaches: '16', gallinara: '03', walks
     </div>
   </section>
 
-  <section class="section band" aria-labelledby="dist-h">
+  <section class="section band" aria-labelledby="dist-h" data-part="distances">
     <div class="wrap split top">
       <div class="reveal">
         <span class="kicker">{c.distances.kicker}</span>
@@ -64,7 +64,7 @@ const photoFor: Record<string, string> = { beaches: '16', gallinara: '03', walks
     </div>
   </section>
 
-  <section class="section cta" aria-labelledby="cta-h">
+  <section class="section cta" aria-labelledby="cta-h" data-part="invite">
     <div class="wrap">
       <h2 id="cta-h">{t(locale, 'cta.invite')}</h2>
       <p class="lead">{fill(t(locale, 'cta.inviteLine'))}</p>

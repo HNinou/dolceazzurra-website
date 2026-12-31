@@ -11,14 +11,14 @@ const locale = localeFromParam(Astro.params.locale);
 const c = page(locale, 'services').frontmatter;
 ---
 <Base locale={locale} slug="services" title={fill(c.title)} description={fill(c.description)}>
-  <header class="page-head wrap">
+  <header class="page-head wrap" data-part="top">
     <span class="kicker">{c.kicker}</span>
     <h1>{c.heading}</h1>
     <p class="lead measure">{c.intro}</p>
     <p class="note">{c.note}</p>
   </header>
   <Figure id="14" locale={locale} class="bleed" sizes="100vw" widths={[640, 960, 1280, 1920]} eager position="50% 60%" />
-  <section class="section" aria-label={c.heading}>
+  <section class="section" aria-label={c.heading} data-part="services">
     <div class="wrap cards">
       {services.map((s: any) => {
         const title = tf(locale, s.en);
@@ -26,7 +26,7 @@ const c = page(locale, 'services').frontmatter;
       })}
     </div>
   </section>
-  <section class="section band cta" aria-labelledby="cta-h">
+  <section class="section band cta" aria-labelledby="cta-h" data-part="invite">
     <div class="wrap">
       <h2 id="cta-h">{t(locale, 'cta.invite')}</h2>
       <p class="lead">{fill(t(locale, 'cta.inviteLine'))}</p>

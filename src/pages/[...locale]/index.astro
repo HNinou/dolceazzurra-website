@@ -30,9 +30,9 @@ const redirectable = JSON.stringify(liveCodes.filter((x) => x !== 'en'));
   <!-- Essentials -->
   <Hero locale={locale} id="01" mobileId="04" title={c.hero.title} sub={c.hero.sub} meta={fill(t(locale, 'hero.sleeps'))} alt={t(locale, 'hero.alt')} position="50% 55%" whatsapp video />
 
-  <div class="wrap facts-wrap"><FactsStrip locale={locale} /></div>
+  <div class="wrap facts-wrap" data-part="facts"><FactsStrip locale={locale} /></div>
 
-  <section class="section strip" aria-labelledby="strip-h">
+  <section class="section strip" aria-labelledby="strip-h" data-part="photos">
     <div class="wrap">
       <div class="strip-head reveal">
         <div><span class="kicker">{c.strip.kicker}</span><h2 id="strip-h">{c.strip.title}</h2></div>
@@ -44,7 +44,7 @@ const redirectable = JSON.stringify(liveCodes.filter((x) => x !== 'en'));
     </div>
   </section>
 
-  <section class="section band points" aria-labelledby="points-h">
+  <section class="section band points" aria-labelledby="points-h" data-part="points">
     <div class="wrap">
       <div class="reveal head">
         <span class="kicker">{c.points.kicker}</span>
@@ -63,7 +63,7 @@ const redirectable = JSON.stringify(liveCodes.filter((x) => x !== 'en'));
     </div>
   </section>
 
-  <section class="section teaser" aria-labelledby="alassio-h">
+  <section class="section teaser" aria-labelledby="alassio-h" data-part="area">
     <div class="wrap split top">
       <div class="reveal">
         <span class="kicker">{c.alassio.kicker}</span>
@@ -81,7 +81,7 @@ const redirectable = JSON.stringify(liveCodes.filter((x) => x !== 'en'));
   <!-- Trust -->
   <Reviews locale={locale} limit />
 
-  <section class="section trust" aria-labelledby="intro-h">
+  <section class="section trust" aria-labelledby="intro-h" data-part="house">
     <div class="wrap split top">
       <div class="reveal">
         <span class="kicker">{c.intro.kicker}</span>
@@ -102,7 +102,7 @@ const redirectable = JSON.stringify(liveCodes.filter((x) => x !== 'en'));
   </section>
 
   <!-- Book -->
-  <section class="booking-band" aria-labelledby="book-h">
+  <section class="booking-band" aria-labelledby="book-h" data-part="booking">
     <div class="bb-photo">
       <Figure id="04" locale={locale} sizes="40vw" widths={[480, 900]} position="50% 70%" class="bb-wide" />
       <Figure id="05" locale={locale} sizes="100vw" widths={[480, 900]} position="50% 55%" class="bb-small" />

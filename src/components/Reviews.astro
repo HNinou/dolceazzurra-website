@@ -12,7 +12,7 @@ const countryOf = (code?: string) => (code ? new Intl.DisplayNames([locale], { t
 const monthOf = (m: string) => new Intl.DateTimeFormat(locale, { month: 'long', year: 'numeric' }).format(new Date(`${m}-15`));
 ---
 {quotes.length > 0 && (
-  <section class:list={['section', 'reviews', { band }]} aria-labelledby={`${id}-h`}>
+  <section data-part="reviews" class:list={['section', 'reviews', { band }]} aria-labelledby={`${id}-h`}>
     <div class="wrap">
       <div class="head reveal">
         <span class="kicker">{t(locale, 'reviews.kicker')}</span>

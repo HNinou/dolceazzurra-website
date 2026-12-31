@@ -97,6 +97,39 @@ try {
   ok('unknown property is empty', (await get('/api/stats?' + R + '&site=x')).total.visits, 0);
   ok('nobody can be followed between properties', sql('SELECT COUNT(DISTINCT visitor) AS n FROM visits')[0].n, 3);
   ok('backup says which property', (await get('/api/export?table=visits')).rows.map((r) => r.site), ['villa', 'villa', 'chalet']);
+  // parts of a page, where people go next, and what comes before a booking
+  const V2 = { 'cf-connecting-ip': '9.9.9.9' }, step = () => new Promise((r) => setTimeout(r, 15));
+  await send({ t: 'v', id: id('f'), p: '/', w: 390 }, V2); await step();
+  await send({ t: 'p', id: id('f'), s: 20, d: 60, b: [['top', 0, 12], ['reviews', 5, 3], ['Bad Name', 1, 1], 'x', null, ['photos', 2, -5]] }, V2);
+  await send({ t: 'p', id: id('f'), s: 25, d: 60, b: [['top', 0, 9], ['reviews', 5, 8]] }, V2);
+  await send({ t: 'e', id: id('f'), n: 'inside', v: 'reviews|link', to: '/fr/villa/' }, V2);
+  await send({ t: 'v', id: id('g'), p: '/villa/', w: 390 }, V2); await step(); await send({ t: 'v', id: id('h'), p: '/fr/villa/', w: 390 }, V2); await step();
+  await send({ t: 'v', id: id('i'), p: '/fr/book/', w: 390 }, V2); await step(); await send({ t: 'e', id: id('i'), n: 'continue-booking' }, V2);
+  await send({ t: 'p', id: id('i'), s: 5, d: 60, b: 'junk' }, V2);
+  await send({ t: 'p', id: id('h'), s: 5, d: 60, b: Array.from({ length: 60 }, (_, i) => ['part-' + i, i, 1]) }, V2);
+  const D = (await get('/api/stats?' + R + '&site=villa')), I = D.inside;
+  ok('parts keep their longest time and their place', I.parts.filter((p) => p.page === 'home'), [{ page: 'home', k: 'top', n: 1, seconds: 12 }, { page: 'home', k: 'photos', n: 1, seconds: 0 }, { page: 'home', k: 'reviews', n: 1, seconds: 8 }]);
+  ok('at most 30 parts per page', I.parts.filter((p) => p.page === 'villa').length, 30);
+  ok('visits with parts', I.seen, { home: 1, villa: 1 });
+  ok('link inside the website', I.links, [{ page: 'home', k: 'reviews|link|villa', n: 1 }]);
+  ok('links are not mixed with other clicks', [D.actions, D.details].flat().some((x) => x.k === 'inside' || x.name === 'inside'), false);
+  const next = (p) => I.next.filter((x) => x.page === p).map((x) => [x.k, x.n]).sort();
+  ok('next page; same page in another language counts once', [next('villa'), next('book')], [[['book', 1]], [['>booking', 2]]]);
+  ok('next page from home', next('home'), [['>left', 1], ['book', 1], ['villa', 1]]);
+  ok('before a booking', I.before.map((x) => [x.k, x.booked, x.other]).sort(), [['book', 2, 0], ['home', 2, 1], ['villa', 1, 0]]);
+  ok('chalet does not see villa parts', (await get('/api/stats?' + R + '&site=chalet')).inside.parts, []);
+  ok('both together: no page details', (await get('/api/stats?' + R)).inside, null);
+  // the log of changes
+  const note = (o, h = {}) => fetch(U + '/api/notes', { method: 'POST', body: typeof o === 'string' ? o : JSON.stringify(o), headers: { cookie, origin: U, ...h } });
+  ok('log is locked', [(await fetch(U + '/api/notes')).status, (await note({ day: '2026-01-02', site: '', text: 'x' }, { cookie: '' })).status], [401, 401]);
+  ok('log refuses other websites', [(await note({ day: '2026-01-02', site: '', text: 'x' }, { origin: SITE })).status, (await note({ day: '2026-01-02', site: '', text: 'x' }, { origin: '' })).status], [403, 403]);
+  ok('log refuses junk', await Promise.all(['{', 'null', { day: '2026-02-31', site: '', text: 'x' }, { day: '2099-01-01', site: '', text: 'x' }, { day: '2026-01-02', site: 'x', text: 'x' }, { day: '2026-01-02', site: '', text: '  ' }].map(async (o) => (await note(o)).status)), Array(6).fill(400));
+  await note({ day: '2026-01-02', site: 'villa', text: 'Moved the <b>reviews</b> up' });
+  const list = await (await note({ day: '2026-01-05', site: '', text: "New photo'); DROP TABLE notes;--" })).json();
+  ok('log keeps notes, newest first', list.map((x) => [x.day, x.site, x.text]), [['2026-01-05', '', "New photo'); DROP TABLE notes;--"], ['2026-01-02', 'villa', 'Moved the breviews/b up']]);
+  ok('note removed', (await (await note({ remove: list[0].id })).json()).length, 1);
+  ok('backup of parts and notes', [(await get('/api/export?table=sections')).rows.length, (await get('/api/export?table=notes')).rows[0].site], [33, 'villa']);
+  ok('first day counted', (await get('/api/years?site=villa')).first, sql('SELECT MIN(day) AS d FROM visits')[0].d);
   await fetch(U + '/__scheduled'); // must leave today's key alone
   for (let i = 0; i < 10; i++) await login('bad');
   ok('locked after 10 wrong tries, even with the right password', (await login('test-password-1')).headers.get('location'), '/?e=wait');

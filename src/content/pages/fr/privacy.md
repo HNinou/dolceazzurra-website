@@ -14,7 +14,7 @@ Le responsable du traitement est la société indiquée dans les [mentions léga
 
 Ce site ne dépose aucun cookie et n'affiche aucune publicité. Les polices et les images sont servies depuis notre propre site.
 
-Pour améliorer le site, ce qui constitue notre intérêt légitime, nous comptons les visites : pages vues et durée, clics, site de provenance, pays, langue et type d'appareil. Votre adresse IP sert uniquement à reconnaître une même visite et n'est jamais enregistrée. Ces statistiques ne permettent pas de vous identifier. Elles sont conservées sans limite de durée dans l'UE par notre prestataire Cloudflare. Vous pouvez [refuser ce comptage ici](../#stats-off).
+Pour améliorer le site, ce qui constitue notre intérêt légitime, nous comptons les visites : pages et sections vues, durée, clics, site de provenance, pays, langue et type d'appareil. Votre adresse IP sert uniquement à reconnaître une même visite et n'est jamais enregistrée. Ces statistiques ne permettent pas de vous identifier. Elles sont conservées sans limite de durée dans l'UE par notre prestataire Cloudflare. Vous pouvez [refuser ce comptage ici](../#stats-off).
 
 Comme tout serveur web, notre hébergeur (GitHub Pages) enregistre des données techniques, comme votre adresse IP, lorsque vous ouvrez une page, afin de fournir le site et d'en assurer la sécurité.
 

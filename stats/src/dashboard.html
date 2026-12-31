@@ -39,8 +39,11 @@ button.row:hover span:first-child { text-decoration:underline; }
 .tabs { display:flex; flex-wrap:wrap; gap:.3rem; margin-top:.5rem; } .tabs button { font-size:.875rem; border-color:transparent; background:none; padding:.3rem .6rem; } .tabs button[aria-pressed=true] { background:var(--wash); }
 .scroll { overflow-x:auto; } table { border-collapse:collapse; width:100%; margin-top:.6rem; font-variant-numeric:tabular-nums; } th,td { padding:.45rem .6rem; text-align:right; border-top:1px solid var(--line); white-space:nowrap; } th { font-weight:500; color:var(--soft); font-size:.875rem; border-top:0; } th:first-child,td:first-child { text-align:left; padding-left:.1rem; } tbody th { border-top:1px solid var(--line); color:var(--ink); font-size:1rem; font-weight:400; } td button { border:0; background:none; padding:0; text-align:left; min-height:32px; } td button:hover { text-decoration:underline; }
 .total td,.total th { font-weight:600; }
+.partname { display:block; } .track { display:block; height:4px; margin-top:.3rem; min-width:6rem; background:var(--line); border-radius:4px; } .track i { display:block; height:4px; border-radius:4px; background:var(--blue); } #parts td:first-child { width:55%; }
+.tip .note { white-space:normal; width:max-content; max-width:15rem; } .legend .m { width:9px; height:9px; border-radius:0; transform:rotate(45deg); background:var(--ink); }
+.notes { list-style:none; margin:.9rem 0 0; padding:0; } .notes li { border-top:1px solid var(--line); padding:.8rem 0; } .notes p { margin:0; overflow-wrap:anywhere; } #note { flex:1 1 16rem; min-width:0; } .result { max-width:32rem; } #noteform { align-items:end; } #noteform label { font-size:.875rem; color:var(--soft); display:grid; gap:.2rem; } #noteform label.grow { flex:1 1 16rem; min-width:0; } #noteform input,#noteform select { color:var(--ink); font-size:1rem; width:100%; }
 a { color:var(--blue); } .card .bar { margin:.7rem 0; } details { margin-top:.6rem; }
-@media (max-width:30rem) { th,td { padding:.45rem .3rem; } #pages th,#sidetable th,#sidetable td { white-space:normal; vertical-align:bottom; } #pages table,#sidetable table { font-size:.875rem; } #pages th,#sidetable th { font-size:.8125rem; } #pages td,#pages th,#sidetable td,#sidetable th { padding-inline:.2rem; } }
+@media (max-width:30rem) { .track { min-width:3rem; } .result table { font-size:.875rem; } .result th { white-space:normal; vertical-align:bottom; } th,td { padding:.45rem .3rem; } #pages th,#parts th,#parts td,#before th,#sidetable th,#sidetable td { white-space:normal; vertical-align:bottom; } #pages table,#parts table,#before table,#sidetable table { font-size:.875rem; } #pages th,#parts th,#before th,#sidetable th { font-size:.8125rem; } #pages td,#pages th,#parts td,#parts th,#before td,#before th,#sidetable td,#sidetable th { padding-inline:.2rem; } }
 .empty { color:var(--soft); margin:.8rem 0 0; } .busy { opacity:.55; } details summary { cursor:pointer; min-height:32px; color:var(--soft); font-size:.875rem; }
 .login { max-width:22rem; margin:18vh auto 0; } .login label { display:block; margin:1rem 0 .3rem; } .login input,.login button { width:100%; } .login button { margin-top:.8rem; } .err { color:var(--bad); }
 </style>
@@ -70,14 +73,24 @@ a { color:var(--blue); } .card .bar { margin:.7rem 0; } details { margin-top:.6r
       <section class="card"><h2>What people clicked</h2><p class="sub">Visits in which it happened at least once.</p><div id="actions"></div></section>
       <section class="card wide"><h2>Pages</h2><p class="sub">Typical time is the median: half stayed longer, half shorter. Only time with the page in front counts.</p><div class="scroll" id="pages"></div></section>
     </div>
+    <div class="grid" id="insidehint" hidden><section class="card"><h2>Inside a page</h2><p class="sub">Choose one property at the top to see which parts of a page people look at, where they go next, and which pages come before a booking.</p></section></div>
+    <div class="grid two" id="inside" hidden>
+      <section class="card wide"><h2>Inside a page</h2><p class="sub">From top to bottom, as on the website. “Reached” is the share of visits to this page that got that far. The time is how long that part typically filled the screen.</p><div class="tabs" id="pagetabs"></div><p class="sub" id="partsnote"></p><div class="scroll" id="parts"></div></section>
+      <section class="card"><h2 id="nexttitle"></h2><p class="sub">What happened next, each time this page was opened.</p><div id="next"></div></section>
+      <section class="card"><h2 id="linkstitle"></h2><p class="sub">Where on this page they clicked, and the page it opened.</p><div id="links"></div></section>
+      <section class="card wide"><h2>Before continuing to booking</h2><p class="sub" id="beforenote"></p><div class="scroll" id="before"></div></section>
+    </div>
     <div class="grid three">
       <section class="card"><h2>Where they come from</h2><div id="from-list"></div></section>
       <section class="card"><h2>Who they are</h2><div id="who-list"></div></section>
       <section class="card"><h2>Details of clicks</h2><div id="detail-list"></div></section>
     </div>
-    <p class="sub">Click any line to see only those visits.</p>
+    <p class="sub">Click a website, country, device, page or action in the lists to see only those visits.</p>
   </div>
-  <div class="grid"><section class="card"><h2>Year by year</h2><p class="sub">All visits to the chosen property, whatever the dates and filters above.</p><div class="tabs" id="yeartabs"></div><div class="scroll" id="years"></div></section>
+  <div class="grid"><section class="card"><h2>Your changes to the websites</h2><p class="sub">Note what you changed and when. It appears on the chart as a diamond, and you can compare the weeks before and after.</p>
+    <form class="bar" id="noteform"><label>Date<input type="date" id="noteday" required></label><label>Property<select id="notesite"></select></label><label class="grow">What changed<input id="note" maxlength="200" required placeholder="For example: moved the reviews up"></label><button class="primary">Add</button></form>
+    <p class="err" id="noteproblem" role="alert" hidden></p><ul class="notes" id="notes"></ul></section>
+  <section class="card"><h2>Year by year</h2><p class="sub">All visits to the chosen property, whatever the dates and filters above.</p><div class="tabs" id="yeartabs"></div><div class="scroll" id="years"></div></section>
   <section class="card"><h2>Backup and settings</h2><p class="sub">Keep a copy of everything, for example once or twice a year. The files open in Excel or Numbers.</p><div class="bar" id="backup"></div><p class="sub">To stop counting your own visits, open these links once on each of your devices, for each website:</p><div id="own"></div></section></div>
 </main>
 <script nonce="__NONCE__">
@@ -85,6 +98,9 @@ const $ = (id) => document.getElementById(id), B = document.body.dataset;
 const SITE = { villa:['Dolce & Azzurra', 'https://www.dolceazzurra.com'], chalet:['Les Alpages du Soleil', 'https://www.lesalpagesdusoleil.com'] };
 const PAGE = { home:'Home', villa:'The Villa', chalet:'The Chalet', gallery:'Gallery', alassio:'Alassio', winter:'Winter', summer:'Summer', access:'Getting here', services:'Services', book:'Book', legal:'Legal notice', terms:'Booking terms', privacy:'Privacy', 404:'Page not found' };
 const ACT = { 'check-dates':'“Check dates” button', 'calendar-seen':'Saw the calendar', 'calendar-used':'Used the calendar', 'continue-booking':'“Continue to booking”', whatsapp:'WhatsApp', phone:'Phone number', email:'Email', instagram:'Instagram', map:'Google Maps', photo:'Enlarged a photo', faq:'Opened a question', language:'Changed language', link:'Other links' };
+// Parts of the pages: the data-part names in the websites' code. A name that is missing here is shown as it is.
+const PART = { top:'Top of the page', facts:'Key facts', photos:'Photos', points:'Three points', area:'The area', reviews:'Reviews', house:'The house and the hosts', hosts:'The hosts', trust:'Reviews and the hosts', booking:'Booking and calendar', calendar:'Calendar', details:'Practical details', faq:'Questions', invite:'Invitation to book', plan:'Floor plan', living:'Living spaces', moments:'Moments of the day', who:'Who it suits', daytrips:'Day trips', cycling:'Cycle path', muretto:'The Muretto', gallinara:'Gallinara island', 'ski-area':'Ski area', lifts:'Way to the lifts', family:'Family and village', ways:'Ways to get there', arrival:'Arrival', more:'Sauna and more', included:'What is included', terrace:'Terrace and hot tub', wellness:'Sauna', exterior:'The chalet outside', menu:'Menu', footer:'Bottom of the page', bar:'Bar at the bottom (phone)', page:'Elsewhere' };
+const partName = (k) => PART[k] || k.charAt(0).toUpperCase() + k.slice(1).replaceAll('-', ' ');
 const lang = new Intl.DisplayNames('en', { type:'language' }), region = new Intl.DisplayNames('en', { type:'region' });
 const LABEL = { page:(k)=>PAGE[k]||k, entry:(k)=>PAGE[k]||k, action:(k)=>ACT[k]||k, locale:(k)=>lang.of(k), country:(k)=>k==='?'?'Unknown':k==='T1'?'Tor':safe(()=>region.of(k),k), device:(k)=>k, source:(k)=>k, campaign:(k)=>k, browser:(k)=>k, os:(k)=>k };
 function safe(f, d) { try { return f(); } catch { return d; } }
@@ -102,7 +118,7 @@ const nice = (s, y = true) => D(s).toLocaleDateString('en-GB', { timeZone:'UTC',
 const span = (r) => r.from === r.to ? nice(r.from) : `${nice(r.from)} – ${nice(r.to)}`;
 const days = (a, b) => Math.round((D(b) - D(a)) / 864e5);
 
-let site = '', today, months = [], filters = {}, metric = 'visits', run = 0, last = null;
+let site = '', today, months = [], notes = [], pageTab = 'home', filters = {}, metric = 'visits', run = 0, last = null;
 const tabState = { from:0, who:0, detail:0 };
 
 async function api(path) { const r = await fetch(path); if (r.status === 401) { location.reload(); throw new Error('signed out'); } if (!r.ok) throw new Error('server'); return r.json(); }
@@ -157,10 +173,32 @@ function draw() {
   // pages
   const oldPage = Object.fromEntries((old?.pages || []).map((x) => [x.k, x]));
   $('pages').replaceChildren(now.pages.length ? table(['Page', 'Visits', ...(old ? ['Before'] : []), 'Typical time', 'Scrolled down'], now.pages.map((x) => [el('button', { onclick:() => pick('page', x.k) }, LABEL.page(x.k)), num(x.n), ...(old ? [num(oldPage[x.k]?.n || 0)] : []), time(x.seconds), x.scroll == null ? '–' : Math.round(x.scroll) + '%'])) : none());
+  inside();
   tabs('from-list', 'from', [['Websites', now.sources, 'source'], ['Campaigns', now.campaigns, 'campaign'], ['First page', now.entries, 'entry']]);
   tabs('who-list', 'who', [['Countries', now.countries, 'country'], ['Site language', now.locales, 'locale'], ['Device', now.devices, 'device'], ['Browser', now.browsers, 'browser'], ['System', now.systems, 'os']]);
   const det = (n) => now.details.filter((d) => d.name === n).map(({ k, n }) => ({ k, n }));
   tabs('detail-list', 'detail', [['Questions', det('faq')], ['Check dates', det('check-dates')], ['Email', det('email')], ['Photos', det('photo')], ['Links', det('link')], ['Languages', det('language')]]);
+}
+/** Parts of a page, where people go next, and which pages come before a booking. Needs one property. */
+function inside() {
+  const { now, old } = last, d = now.inside, o = old?.inside;
+  $('insidehint').hidden = !!site; $('inside').hidden = !d;
+  if (!d) return;
+  const known = Object.keys(PAGE).filter((k) => d.seen[k] || d.next.some((x) => x.page === k));
+  if (!known.includes(pageTab)) pageTab = known[0] || 'home';
+  $('pagetabs').replaceChildren(...known.map((k) => el('button', { 'aria-pressed':String(k === pageTab), onclick:() => { pageTab = k; inside(); } }, PAGE[k])));
+  const total = d.seen[pageTab] || 0, was = o?.seen[pageTab] || 0, before = Object.fromEntries((o?.parts || []).filter((x) => x.page === pageTab).map((x) => [x.k, x])), list = d.parts.filter((x) => x.page === pageTab);
+  $('partsnote').textContent = !total ? '' : `${num(total)} ${total === 1 ? 'visit' : 'visits'} to this page.` + (total < 50 ? ' That is still few: wait for more before moving anything.' : '');
+  const name = (x) => { const i = el('i'); i.style.width = x.n / total * 100 + '%'; return el('div', {}, el('span', { class:'partname' }, partName(x.k)), el('span', { class:'track' }, i)); };
+  $('parts').replaceChildren(list.length ? table(['Part of the page', 'Reached', ...(was ? ['Before'] : []), 'Typical time', ...(was ? ['Before'] : [])], list.map((x) => { const b = before[x.k]; return [name(x), pct(x.n, total), ...(was ? [b ? pct(b.n, was) : '–'] : []), time(x.seconds), ...(was ? [time(b?.seconds)] : [])]; })) : none());
+  const END = { '>left':'Left the website', '>booking':'Continued to booking' };
+  $('nexttitle').textContent = `After “${PAGE[pageTab]}”`; $('linkstitle').textContent = `Clicked on “${PAGE[pageTab]}”`;
+  $('next').replaceChildren(rows(d.next.filter((x) => x.page === pageTab).map((x) => ({ name:END[x.k] || PAGE[x.k] || x.k, n:x.n }))));
+  const kind = { photo:' (photo)', button:' (“Check dates”)' };
+  $('links').replaceChildren(rows(d.links.filter((x) => x.page === pageTab).map((x) => { const [part, how, to] = x.k.split('|'); return { name:`${partName(part)} → ${PAGE[to] || to}${kind[how] || ''}`, n:x.n }; }), null, now.pages.find((x) => x.k === pageTab)?.n));
+  const booked = count(now, 'continue-booking'), other = now.total.visits - booked;
+  $('beforenote').textContent = booked ? `Pages opened by the ${num(booked)} ${booked === 1 ? 'visit' : 'visits'} that continued to booking, up to that click, next to all other visits.` + (booked < 20 ? ' That is still few, so differences can be chance.' : ' A page that stands out goes with booking; it does not prove that it causes it.') : '';
+  $('before').replaceChildren(booked ? table(['Page', 'Continued to booking', 'All other visits'], d.before.filter((x) => x.booked || x.other).sort((a, b) => b.booked - a.booked || b.other - a.other).map((x) => [PAGE[x.k] || x.k, pct(x.booked, booked), pct(x.other, other)])) : none());
 }
 const none = () => el('p', { class:'empty' }, 'Nothing yet for this period.');
 function pick(k, v) { filters[k] === v ? delete filters[k] : filters[k] = v; load(); }
@@ -191,7 +229,9 @@ function group(r, list) {
 }
 function chart() {
   const { r, p, now, old } = last, a = group(r, now.days), b = p ? group(p, old.days) : [], box = $('chart');
-  $('legend').replaceChildren(...(p ? [el('span', {}, el('i'), span(r)), el('span', {}, el('i', { class:'p' }), span(p))] : []));
+  const mine = notes.filter((x) => (!site || !x.site || x.site === site) && x.day >= r.from && x.day <= r.to), at = a.map(() => []);
+  for (const x of mine) at[a.findLastIndex((q) => q.k <= x.day)]?.push(x);
+  $('legend').replaceChildren(...(p ? [el('span', {}, el('i'), span(r)), el('span', {}, el('i', { class:'p' }), span(p))] : []), ...(mine.length ? [el('span', {}, el('i', { class:'m' }), 'Your changes')] : []));
   $('charttable').replaceChildren(table(['Date', 'Visits', ...(p ? ['Before'] : [])], a.map((x, i) => [x.name, num(x.n), ...(p ? [b[i] ? num(b[i].n) : '–'] : [])])));
   const W = Math.max(280, box.clientWidth), H = 240, L = 40, R = 14, T = 12, Bm = 26, n = Math.max(a.length, b.length);
   const top = Math.max(4, ...a.map((x) => x.n), ...b.map((x) => x.n)), raw = top / 4, mag = 10 ** Math.floor(Math.log10(raw)), step = Math.max(1, [1, 2, 5, 10].map((x) => x * mag).find((x) => x >= raw)), max = Math.ceil(top / step) * step;
@@ -202,12 +242,13 @@ function chart() {
   a.forEach((q, i) => { if (i % every === 0) s.append(sv('text', { x:x(i), y:H - 6, 'text-anchor':i === 0 ? 'start' : i === n - 1 ? 'end' : 'middle' }, q.short)); });
   const line = (l, c) => { if (l.length > 1) s.append(sv('path', { d:l.map((q, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)} ${y(q.n).toFixed(1)}`).join(''), fill:'none', stroke:c, 'stroke-width':2, 'stroke-linejoin':'round', 'stroke-linecap':'round' })); };
   const dot = (i, v, c) => sv('circle', { cx:x(i), cy:y(v), r:5, fill:c, stroke:'#FBF9F5', 'stroke-width':2 });
+  at.forEach((l, i) => { if (l.length) s.append(sv('line', { x1:x(i), x2:x(i), y1:T, y2:H - Bm, stroke:'#23251F', 'stroke-dasharray':'2 4' }), sv('path', { d:`M${x(i)} ${T - 7}l6 6l-6 6l-6 -6z`, fill:'#23251F' })); });
   line(b, '#9A948A'); line(a, '#1F6FA8');
   if (b.length === 1) s.append(dot(0, b[0].n, '#9A948A')); if (a.length) s.append(dot(a.length - 1, a.at(-1).n, '#1F6FA8'));
   const hover = sv('g', {}); s.append(hover); const tip = el('div', { class:'tip' }); tip.hidden = true;
   const move = (e) => { const q = s.getBoundingClientRect(), i = Math.min(n - 1, Math.max(0, Math.round((e.clientX - q.left - L) / ((W - L - R) / Math.max(1, n - 1)))));
     hover.replaceChildren(sv('line', { x1:x(i), x2:x(i), y1:T, y2:H - Bm, stroke:'#9A948A' }), ...(b[i] ? [dot(i, b[i].n, '#9A948A')] : []), ...(a[i] ? [dot(i, a[i].n, '#1F6FA8')] : []));
-    tip.replaceChildren(...[a[i], b[i]].filter(Boolean).map((q) => el('div', {}, `${q.name}: ${num(q.n)} ${q.n === 1 ? 'visit' : 'visits'}`))); tip.hidden = false; const w = tip.offsetWidth; tip.style.left = Math.min(W - w, Math.max(0, x(i) > W / 2 ? x(i) - w - 12 : x(i) + 12)) + 'px'; };
+    tip.replaceChildren(...[a[i], b[i]].filter(Boolean).map((q) => el('div', {}, `${q.name}: ${num(q.n)} ${q.n === 1 ? 'visit' : 'visits'}`)), ...(at[i] || []).map((q) => el('div', { class:'note' }, `◆ ${nice(q.day, false)}: ${q.text}`))); tip.hidden = false; const w = tip.offsetWidth; tip.style.left = Math.min(W - w, Math.max(0, x(i) > W / 2 ? x(i) - w - 12 : x(i) + 12)) + 'px'; };
   s.addEventListener('pointermove', move); s.addEventListener('pointerdown', move); s.addEventListener('pointerleave', () => { hover.replaceChildren(); tip.hidden = true; });
   box.replaceChildren(s, tip);
 }
@@ -220,6 +261,43 @@ function yearly() {
   const body = Array.from({ length:12 }, (_, i) => { const mm = String(i + 1).padStart(2, '0'); return [new Date(Date.UTC(2024, i, 1)).toLocaleDateString('en-GB', { timeZone:'UTC', month:'long' }), ...ys.map((y) => cell(`${y}-${mm}`))]; });
   body.push(['Total', ...ys.map((y) => num(months.filter((m) => m.m.startsWith(y)).reduce((s, m) => s + m[metric], 0)))]);
   $('years').replaceChildren(table(['Month', ...ys], body, true));
+}
+// ---------- the log of changes ----------
+async function saveNote(o) {
+  $('noteproblem').hidden = true;
+  try { const q = await fetch('/api/notes', { method:'POST', body:JSON.stringify(o) }); if (q.status === 401) return location.reload(); if (!q.ok) throw new Error('server'); notes = await q.json(); noteList(); if (last) chart(); return true; }
+  catch { $('noteproblem').textContent = 'That could not be saved. Please check the date and try again.'; $('noteproblem').hidden = false; return false; }
+}
+function noteList() {
+  const list = notes.filter((x) => !site || !x.site || x.site === site);
+  $('notes').replaceChildren(...list.map((x) => {
+    const box = el('div', { class:'result' }); let sure = false;
+    return el('li', {}, el('p', {}, x.text), el('p', { class:'sub' }, `${nice(x.day)} · ${x.site ? SITE[x.site][0] : 'Both properties'}`),
+      el('div', { class:'bar' }, el('button', { onclick:(e) => effect(x, box, e.currentTarget) }, 'Before and after'),
+        el('button', { onclick:(e) => { if (sure) return saveNote({ remove:x.id }); sure = true; e.currentTarget.textContent = 'Click again to remove'; } }, 'Remove')), box);
+  }));
+}
+/** The same number of days before and after a change: up to 28, whole days only. The day of the change counts as after. */
+async function effect(x, box, b) {
+  const say = (t) => box.replaceChildren(el('p', { class:'sub' }, t));
+  b.disabled = true;
+  try {
+    const q = x.site ? { site:x.site } : {}, { first } = await api('/api/years?' + new URLSearchParams(q));
+    const had = first ? days(first, x.day) : 0, n = Math.min(28, days(x.day, today), had);
+    if (had < 7) say('Visits were not yet counted for a full week before this change, so there is nothing to compare with.');
+    else if (n < 7) say(`Too early to tell. Come back from ${nice(add(x.day, 7))}.`);
+    else {
+      const A = { from:x.day, to:add(x.day, n - 1) }, P = { from:add(x.day, -n), to:add(x.day, -1) };
+      const [p, a] = await Promise.all([P, A].map((d) => api('/api/stats?' + new URLSearchParams({ ...d, ...q }))));
+      const part = (d, k) => pct(count(d, k), d.total.visits), few = Math.min(p.total.visits, a.total.visits) < 100;
+      const crowd = notes.some((o) => o.id !== x.id && (!o.site || !x.site || o.site === x.site) && o.day >= P.from && o.day <= A.to);
+      box.replaceChildren(table(['', `${n} days before`, `${n} days after`], [['Visits', num(p.total.visits), num(a.total.visits)], ['Average time per visit', time(p.total.seconds), time(a.total.seconds)], ['Stayed or clicked', ...[p, a].map((d) => pct(d.total.visits - d.total.short, d.total.visits))],
+        ['Used the calendar', part(p, 'calendar-used'), part(a, 'calendar-used')], ['Continued to booking', part(p, 'continue-booking'), part(a, 'continue-booking')]]),
+        el('p', { class:'sub' }, [few && 'Fewer than 100 visits on one side: a difference can easily be chance.', crowd && 'Another change falls within these dates, so you cannot tell which one made the difference.', n < 28 && 'This will be more reliable 28 days after the change.', 'The season changes these figures too.'].filter(Boolean).join(' ')),
+        el('div', { class:'bar' }, el('button', { onclick:async () => { $('period').value = 'custom'; $('custom').hidden = false; $('from').value = A.from; $('to').value = A.to; $('compare').value = 'before'; await choose(x.site || site); scrollTo(0, 0); } }, 'Show all statistics for these dates')));
+    }
+  } catch { say('The figures could not be loaded. Please try again.'); }
+  b.disabled = false;
 }
 async function backup(name, b) {
   b.disabled = true; const was = b.textContent; b.textContent = 'Preparing…';
@@ -240,7 +318,7 @@ const past = () => api('/api/years' + (site ? '?site=' + site : ''));
 async function choose(k) {
   site = k; filters = {}; try { localStorage.setItem('site', k); } catch { /* not remembered */ }
   siteButtons(); $('content').classList.add('busy'); const me = ++run;
-  try { const h = await past(); if (me !== run) return; ({ today, months } = h); yearly(); load(); }
+  try { const h = await past(); if (me !== run) return; ({ today, months } = h); yearly(); noteList(); $('notesite').value = site; load(); }
   catch { if (me === run) { $('problem').textContent = 'The statistics could not be loaded. Please try again in a moment.'; $('problem').hidden = false; $('content').classList.remove('busy'); } }
 }
 async function start() {
@@ -248,13 +326,15 @@ async function start() {
   try { const k = localStorage.getItem('site'); if (Object.hasOwn(SITE, k)) site = k; } catch { /* start with both */ }
   siteButtons();
   $('own').replaceChildren(...Object.values(SITE).map(([n, u]) => el('p', { class:'sub' }, `${n}: `, el('a', { href:u + '/#stats-off', rel:'noopener', target:'_blank' }, "don't count this device"), ' · ', el('a', { href:u + '/#stats-on', rel:'noopener', target:'_blank' }, 'count it again'))));
-  $('backup').append(...[['visits', 'Visits'], ['views', 'Pages opened'], ['events', 'Clicks']].map(([k, n]) => el('button', { onclick:(e) => backup(k, e.currentTarget) }, `Download ${n.toLowerCase()}`)));
-  try { ({ today, months } = await past()); } catch { $('problem').textContent = 'The statistics could not be loaded. Please reload the page.'; $('problem').hidden = false; return; }
-  $('from').value = add(today, -29); $('to').value = today; $('from').max = $('to').max = today;
+  $('backup').append(...[['visits', 'Visits'], ['views', 'Pages opened'], ['events', 'Clicks'], ['sections', 'Parts of pages'], ['notes', 'Your changes']].map(([k, n]) => el('button', { onclick:(e) => backup(k, e.currentTarget) }, `Download ${n.toLowerCase()}`)));
+  $('notesite').append(el('option', { value:'' }, 'Both properties'), ...Object.entries(SITE).map(([k, [n]]) => el('option', { value:k }, n))); $('notesite').value = site;
+  try { [{ today, months }, notes] = await Promise.all([past(), api('/api/notes')]); } catch { $('problem').textContent = 'The statistics could not be loaded. Please reload the page.'; $('problem').hidden = false; return; }
+  $('from').value = add(today, -29); $('to').value = today; $('from').max = $('to').max = $('noteday').max = $('noteday').value = today;
+  $('noteform').onsubmit = async (e) => { e.preventDefault(); if (await saveNote({ day:$('noteday').value, site:$('notesite').value, text:$('note').value })) $('note').value = ''; };
   $('period').onchange = () => { $('custom').hidden = $('period').value !== 'custom'; load(); };
   for (const i of ['from', 'to', 'compare']) $(i).onchange = load;
   let w; addEventListener('resize', () => { clearTimeout(w); w = setTimeout(() => last && chart(), 150); });
-  yearly(); load();
+  yearly(); noteList(); load();
 }
 if (B.view === 'in') start(); else $('login').hidden = false;
 </script>

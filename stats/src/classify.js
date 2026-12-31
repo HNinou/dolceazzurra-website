@@ -1,6 +1,6 @@
 // Turns raw request data into the few plain words we keep. Nothing here is stored as received.
 export const LOCALES = ['en', 'fr', 'it', 'de', 'nl'];
-export const EVENTS = ['check-dates', 'calendar-seen', 'calendar-used', 'continue-booking', 'whatsapp', 'phone', 'email', 'instagram', 'map', 'photo', 'faq', 'language', 'link'];
+export const EVENTS = ['check-dates', 'calendar-seen', 'calendar-used', 'continue-booking', 'whatsapp', 'phone', 'email', 'instagram', 'map', 'photo', 'faq', 'language', 'link', 'inside'];
 
 const BOTS = /bot|crawl|spider|slurp|headless|lighthouse|pagespeed|preview|facebookexternalhit|embedly|monitor|uptime|curl|wget|python|java\/|go-http|node-fetch|axios|okhttp|scrapy|phantom|puppeteer|playwright|archive|validator|scan/i;
 export const isBot = (ua) => !ua || ua.length < 20 || BOTS.test(ua);
@@ -60,6 +60,12 @@ export function pageOf(path, site) {
   const locale = LOCALES.includes(parts[0]) && parts[0] !== site.home ? parts.shift() : site.home;
   const page = parts.length === 0 ? 'home' : parts.length === 1 && site.pages.includes(parts[0]) ? parts[0] : '404';
   return { locale, page };
+}
+
+/** Parts of a page as sent by the counter: [[key, place, seconds], ...]. Anything else is dropped. */
+export function partsOf(list) {
+  if (!Array.isArray(list)) return [];
+  return list.slice(0, 30).filter((x) => Array.isArray(x) && /^[a-z0-9-]{1,30}$/.test(x[0])).map(([k, pos, s]) => [k, int(pos, 0, 99), int(s, 0, 3600)]);
 }
 
 export const clean = (s, max) => String(s ?? '').replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, max);

@@ -20,7 +20,7 @@ const terms = [
 ].filter(([, v]) => known(v));
 ---
 <Base locale={locale} slug="book" title={fill(c.title)} description={fill(c.description)}>
-  <section class="book-top">
+  <section class="book-top" data-part="calendar">
     <div class="wrap book-grid">
       <div class="intro">
         <span class="kicker">{c.kicker}</span>
@@ -38,7 +38,7 @@ const terms = [
     </div>
   </section>
 
-  <section class="section" aria-label={c.includedTitle}>
+  <section class="section" aria-label={c.includedTitle} data-part="details">
     <div class="wrap info">
       <div>
         <h2 class="h-sm">{c.sleepTitle}</h2>
@@ -58,7 +58,7 @@ const terms = [
 
   <Figure id="05" locale={locale} class="bleed" sizes="100vw" widths={[640, 900, 1280, 1920]} position="50% 65%" />
 
-  <section class="section" aria-labelledby="faq-h">
+  <section class="section" aria-labelledby="faq-h" data-part="faq">
     <div class="wrap faq-wrap">
       <h2 id="faq-h">{c.faqTitle}</h2>
       <Faq items={c.faq.map((f: any) => ({ q: f.q, a: fill(f.a) }))} />

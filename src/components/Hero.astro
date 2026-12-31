@@ -27,7 +27,7 @@ const mainSources = await Promise.all(formats.map(async (f) => ({ type: `image/$
 const fw = Math.min(2048, p.src.width);
 const fallback = await getImage({ src: p.src, width: fw, format: 'webp', quality: 72 });
 ---
-<section class:list={['hero', { 'text-top': textTop, 'has-mobile': !!m }]}>
+<section data-part="top" class:list={['hero', { 'text-top': textTop, 'has-mobile': !!m }]}>
   <picture>
     {mobileSources.map((s) => <source media={SMALL} type={s.type} srcset={s.srcset} sizes="100vw" />)}
     {mainSources.map((s) => <source type={s.type} srcset={s.srcset} sizes="100vw" />)}
